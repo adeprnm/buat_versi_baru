@@ -92,6 +92,39 @@
       border-color: var(--hairline) !important;
     }
 
+    .marquee-shell {
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: app-marquee 28s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-group {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: 2rem;
+      padding-right: 2rem;
+    }
+
+    .marquee-group[aria-hidden="true"] {
+      pointer-events: none;
+    }
+
+    @keyframes app-marquee {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
     @media (hover: hover) and (pointer: fine) {
       .hairline-card {
         transition: box-shadow 180ms var(--ease-out), transform 180ms var(--ease-out);
@@ -181,8 +214,13 @@
         transform: none;
       }
 
-      .manual-rates-panel {
+      .manual-rates-panel,
+      .marquee-track {
         transition: opacity 0.01ms !important;
+      }
+
+      .marquee-track {
+        animation-play-state: paused;
       }
     }
 
@@ -561,14 +599,14 @@
       </div>
 
       <!-- Small Live API Status Line Below Cards -->
-      <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-700 bg-white/75 backdrop-blur-md border border-white/80 rounded-full px-4 py-1.5 w-fit mx-auto shadow-sm">
-        <span id="hero-live-status" class="font-mono-data font-medium"><i class="ph-duotone ph-spinner-gap mr-1" aria-hidden="true"></i>Mengambil kurs live...</span>
+      <div class="mt-4 inline-flex max-w-full flex-nowrap items-center justify-center gap-1.5 sm:gap-2 text-[9px] sm:text-xs text-slate-700 bg-white/75 backdrop-blur-md border border-white/80 rounded-full px-2.5 sm:px-4 py-1.5 mx-auto shadow-sm">
+        <span id="hero-live-status" class="font-mono-data font-medium whitespace-nowrap"><i class="ph-duotone ph-spinner-gap mr-1" aria-hidden="true"></i>Mengambil kurs live...</span>
         <span class="text-slate-300">•</span>
         <button
           id="hero-refresh-btn"
           type="button"
           onclick="fetchLiveRate(true)"
-          class="font-medium text-[#0B63CE] hover:underline cursor-pointer"
+          class="shrink-0 font-medium text-[#0B63CE] hover:underline cursor-pointer"
         >
            <i class="ph-duotone ph-arrows-clockwise mr-1" aria-hidden="true"></i>Refresh
         </button>
@@ -581,28 +619,27 @@
        2. SUBSCRIPTION / IMPORT MARQUEE STRIP
        ========================================= -->
   <div class="border-b border-slate-100 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-slate-400">
-      <button type="button" onclick="quickSelectFromStrip(3.53, 'Netflix Basic')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Netflix
-      </button>
-      <button type="button" onclick="quickSelectFromStrip(24, 'Freepik')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Freepik
-      </button>
-      <button type="button" onclick="quickSelectFromStrip(20, 'ChatGPT Plus')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> ChatGPT Plus
-      </button>
-      <button type="button" onclick="quickSelectFromStrip(16, 'Figma Professional')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Figma Pro
-      </button>
-      <button type="button" onclick="quickSelectFromStrip(42.34, 'Adobe Creative Cloud')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Adobe CC
-      </button>
-      <button type="button" onclick="quickSelectFromStrip(999, 'iPhone')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> iPhone
-      </button>
-      <button type="button" onclick="quickSelectFromStrip(1200, 'MacBook')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> MacBook
-      </button>
+    <div class="marquee-shell py-6 text-slate-400">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <button type="button" onclick="quickSelectFromStrip(3.53, 'Netflix Basic')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Netflix</button>
+          <button type="button" onclick="quickSelectFromStrip(24, 'Freepik')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Freepik</button>
+          <button type="button" onclick="quickSelectFromStrip(20, 'ChatGPT Plus')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> ChatGPT Plus</button>
+          <button type="button" onclick="quickSelectFromStrip(16, 'Figma Professional')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Figma Pro</button>
+          <button type="button" onclick="quickSelectFromStrip(42.34, 'Adobe Creative Cloud')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Adobe CC</button>
+          <button type="button" onclick="quickSelectFromStrip(999, 'iPhone')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> iPhone</button>
+          <button type="button" onclick="quickSelectFromStrip(1200, 'MacBook')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> MacBook</button>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="flex items-center gap-2 text-xs sm:text-sm font-medium"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Netflix</span>
+          <span class="flex items-center gap-2 text-xs sm:text-sm font-medium"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Freepik</span>
+          <span class="flex items-center gap-2 text-xs sm:text-sm font-medium"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> ChatGPT Plus</span>
+          <span class="flex items-center gap-2 text-xs sm:text-sm font-medium"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Figma Pro</span>
+          <span class="flex items-center gap-2 text-xs sm:text-sm font-medium"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Adobe CC</span>
+          <span class="flex items-center gap-2 text-xs sm:text-sm font-medium"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> iPhone</span>
+          <span class="flex items-center gap-2 text-xs sm:text-sm font-medium"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> MacBook</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1043,7 +1080,7 @@
 
       <div class="text-center max-w-xl mx-auto space-y-4">
         <p class="text-sm text-slate-500 leading-relaxed">
-          Bagikan perbandingan ini ke media sosial atau simpan sebagai kartu<br />ringkasan PNG yang rapi.
+           Bagikan perbandingan ini ke media sosial atau simpan sebagai kartu ringkasan PNG yang rapi.
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -1073,7 +1110,7 @@
        6. CLEAN MINIMALIST FOOTER
        ========================================= -->
   <footer class="border-t border-slate-100 bg-white">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left justify-between gap-4 text-xs text-slate-400">
       <p class="max-w-2xl leading-relaxed">
         <strong class="text-slate-600 font-medium">BoncosKurs</strong> — Data kurs live bersumber dari <em>open.er-api.com</em> &amp; <em>frankfurter.app</em> dengan patokan historis Des 2024–2025. Dibuat sebagai simulasi edukatif &amp; satir ringan mengenai dampak perubahan kurs terhadap pengeluaran berbasis USD.
       </p>
