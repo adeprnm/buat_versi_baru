@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Stack+Sans+Headline:wght@400;500;600;700&family=Stack+Sans+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css" />
+  <link rel="preload" as="image" href="hero-hydrangea.webp" fetchpriority="high" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -37,6 +39,86 @@
       overflow-x: hidden;
     }
 
+    .transition-all {
+      transition-property: transform, opacity, background-color, border-color, color, box-shadow !important;
+    }
+
+    .cursor-pointer:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.38;
+      transform: none !important;
+    }
+
+    .preset-scroll-wrap {
+      position: relative;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .preset-scroll-wrap::before,
+    .preset-scroll-wrap::after {
+      content: '';
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+
+    .preset-scroll-wrap::before {
+      left: 0;
+      background: linear-gradient(90deg, #F5F7FA 0%, rgba(245, 247, 250, 0) 100%);
+    }
+
+    .preset-scroll-wrap::after {
+      right: 0;
+      background: linear-gradient(270deg, #F5F7FA 0%, rgba(245, 247, 250, 0) 100%);
+    }
+
+    .preset-scroll-wrap.has-left-fade::before,
+    .preset-scroll-wrap.has-right-fade::after {
+      opacity: 1;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(11, 99, 206, 0.45);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .glass-pill,
+      .glass-card,
+      .hero-word-badge,
+      .hero-sky::before {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      .glass-pill,
+      .glass-card,
+      .hero-word-badge {
+        background: rgba(20, 22, 25, 0.78);
+      }
+    }
+
     .font-headline {
       font-family: 'Stack Sans Headline', system-ui, -apple-system, sans-serif;
       letter-spacing: -0.025em;
@@ -49,13 +131,79 @@
     /* Sky-to-Cobalt Hero with Luminous CSS Cloud Radial Gradients */
     .hero-sky {
       position: relative;
-      background:
-        radial-gradient(ellipse 46% 32% at 14% 96%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.45) 45%, rgba(255, 255, 255, 0) 75%),
-        radial-gradient(ellipse 42% 28% at 86% 94%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.4) 48%, rgba(255, 255, 255, 0) 76%),
-        radial-gradient(ellipse 38% 24% at 50% 100%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.25) 55%, rgba(255, 255, 255, 0) 80%),
-        radial-gradient(ellipse 28% 20% at 32% 84%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 70%),
-        radial-gradient(ellipse 30% 22% at 70% 82%, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 72%),
-        linear-gradient(180deg, #0B63CE 0%, #1F7CE0 38%, #4DA3F2 72%, #8BC9FA 100%);
+      background-image:
+        linear-gradient(180deg, rgba(5, 54, 112, 0.42) 0%, rgba(10, 107, 184, 0.28) 45%, rgba(8, 49, 91, 0.44) 100%),
+        url('hero-hydrangea.webp');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    /* Progressive bottom-to-top blur for the hero background */
+    .hero-sky::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.82) 28%, rgba(0, 0, 0, 0.34) 62%, transparent 90%);
+      -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.82) 28%, rgba(0, 0, 0, 0.34) 62%, transparent 90%);
+    }
+
+    .hero-sky > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-letter {
+      display: inline-block;
+      animation: hero-letter-drop 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-rotating-word {
+      display: inline-block;
+      white-space: nowrap;
+      text-align: center;
+      vertical-align: baseline;
+    }
+
+    .hero-word-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.28em;
+      width: max-content;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 0.04em 0.52em 0.08em;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 0.38em;
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    .hero-heading-line {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 0.25em;
+      white-space: nowrap;
+    }
+
+    @keyframes hero-letter-drop {
+      from {
+        opacity: 0;
+        transform: translateY(-0.65em);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Hairline Border & Soft Elevation */
@@ -176,11 +324,7 @@
       <nav class="max-w-6xl mx-auto flex items-center justify-between gap-4">
         <!-- Brand -->
         <a href="#" class="flex items-center gap-2.5 group">
-          <span class="w-8 h-8 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center backdrop-blur-md">
-            <svg class="w-4 h-4 text-[#CEFF2E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-            </svg>
-          </span>
+           <img src="boncos-rupiahku.png" alt="Boncos Rupiahku" class="w-10 h-10 shrink-0 object-contain" />
           <span class="font-headline font-semibold text-base tracking-tight text-white">BoncosKurs</span>
         </a>
 
@@ -197,49 +341,47 @@
             <span id="nav-live-dot" class="w-2 h-2 rounded-full bg-[#CEFF2E] animate-pulse"></span>
             <span id="nav-live-rate">Rp 18.397</span>
           </div>
-          <button
-            type="button"
-            onclick="fetchLiveRate(true)"
-            class="bg-[#CEFF2E] hover:bg-[#d8ff57] active:scale-[0.98] text-[#141619] rounded-full px-4 py-1.5 text-xs font-semibold transition-all cursor-pointer"
-          >
-            Cek Kurs Live
-          </button>
         </div>
       </nav>
 
       <!-- Centered Hero Copy -->
       <div class="max-w-3xl mx-auto text-center mt-12 sm:mt-16 space-y-5">
         <h1 class="font-headline font-medium text-4xl sm:text-5xl md:text-[56px] leading-[1.08] tracking-[-0.03em] text-white">
-          Tagihan USD naik terus<br class="hidden sm:inline" /> tanpa tambah fitur
+           <span class="hero-heading-line">
+             <span class="hero-word-badge">
+               <i id="hero-rotating-icon" class="ph-duotone ph-robot text-[0.72em] text-[#CEFF2E]" aria-hidden="true"></i>
+               <span id="hero-rotating-word" class="hero-rotating-word">ChatGPT</span>
+             </span>
+             <span>kamu makin mahal,</span>
+           </span>
+           <span class="hero-heading-line">padahal fiturnya ga nambah</span>
         </h1>
         <p class="text-sm sm:text-base text-white/85 max-w-xl mx-auto leading-relaxed font-normal">
-          Pantau seberapa besar pelemahan Rupiah menggerus dompetmu untuk langganan SaaS, streaming, dan belanja barang impor berbasis dolar AS.
+           Cek seberapa banyak kamu udah boncos karena Rupiah makin lemes dari tahun ke tahun.
         </p>
 
-        <!-- Two Centered Pill Buttons -->
-        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <button
-            type="button"
-            onclick="applyKiamatSimulation(true)"
-            class="glass-pill hover:bg-white/25 text-white rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition-all cursor-pointer"
-          >
-            Simulasi Rp 20.000
-          </button>
-          <a
-            href="#kalkulator"
-            class="inline-flex items-center gap-2.5 bg-[#CEFF2E] hover:bg-[#d8ff57] text-[#141619] rounded-full pl-5 pr-2 py-2 text-xs sm:text-sm font-semibold transition-all shadow-[0_8px_24px_-6px_rgba(206,255,46,0.5)]"
+         <!-- Two Centered Pill Buttons -->
+         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+           <a
+             href="#kalkulator"
+              class="inline-flex items-center gap-2.5 bg-[#CEFF2E] hover:bg-[#d8ff57] text-[#141619] rounded-full px-5 py-2 text-xs sm:text-sm font-semibold transition-all shadow-[0_8px_24px_-6px_rgba(206,255,46,0.5)]"
           >
             <span>Hitung Boncos</span>
-            <span class="w-7 h-7 rounded-full bg-[#141619] text-[#CEFF2E] flex items-center justify-center text-sm leading-none">
-              ↗
-            </span>
-          </a>
-        </div>
+             <i class="ph-duotone ph-caret-down text-base text-[#141619]" aria-hidden="true"></i>
+           </a>
+           <button
+             type="button"
+             onclick="applyKiamatSimulation(true)"
+             class="glass-pill hover:bg-white/25 text-white rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition-all cursor-pointer"
+           >
+             Simulasi Rp 20.000
+           </button>
+         </div>
       </div>
 
       <!-- Floating Perspective Card Deck (5 Sleek Live Snapshot Cards) -->
       <div class="deck-wrapper max-w-5xl mx-auto mt-12 sm:mt-14">
-        <div class="flex lg:grid lg:grid-cols-5 gap-3.5 sm:gap-4 overflow-x-auto lg:overflow-visible no-scrollbar pb-4 pt-2 px-1 snap-x">
+         <div class="flex lg:grid lg:grid-cols-4 gap-3.5 sm:gap-4 overflow-x-auto lg:overflow-visible no-scrollbar pb-4 pt-2 px-1 snap-x">
 
           <!-- Deck Card 1: Live USD/IDR Rate -->
           <div class="deck-card deck-card-1 min-w-[200px] lg:min-w-0 snap-center glass-card rounded-2xl p-4 text-white flex flex-col justify-between h-44 shadow-lg">
@@ -253,23 +395,11 @@
             </div>
           </div>
 
-          <!-- Deck Card 2: YoY +% Jump -->
-          <div class="deck-card deck-card-2 min-w-[200px] lg:min-w-0 snap-center bg-white text-[#141619] rounded-2xl p-4 flex flex-col justify-between h-44 shadow-[0_14px_34px_-10px_rgba(11,99,206,0.35)]">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-medium text-slate-500">Kenaikan YoY</span>
-              <span class="text-[10px] font-mono-data font-semibold bg-[#CEFF2E] text-[#141619] px-2 py-0.5 rounded-full">VS 2025</span>
-            </div>
-            <div>
-              <div id="deck-yoy-pct" class="font-headline text-3xl font-semibold text-[#141619]">+10.8%</div>
-              <div class="text-[11px] text-slate-500 mt-1">Lebih mahal dari tahun lalu</div>
-            </div>
-          </div>
-
           <!-- Deck Card 3: Netflix $18 Card -->
-          <div class="deck-card deck-card-3 min-w-[210px] lg:min-w-0 snap-center bg-white text-[#141619] rounded-2xl p-4 flex flex-col justify-between h-44 shadow-[0_18px_40px_-10px_rgba(11,99,206,0.4)]">
+          <div class="deck-card deck-card-2 min-w-[210px] lg:min-w-0 snap-center bg-white text-[#141619] rounded-2xl p-4 flex flex-col justify-between h-44 shadow-[0_18px_40px_-10px_rgba(11,99,206,0.4)]">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-[#141619]">Netflix $18</span>
-              <span class="w-6 h-6 rounded-full bg-[#0B63CE]/10 text-[#0B63CE] flex items-center justify-center text-xs font-bold">$</span>
+              <span class="w-6 h-6 rounded-full bg-[#0B63CE]/10 text-[#0B63CE] flex items-center justify-center"><i class="ph-duotone ph-currency-dollar text-sm" aria-hidden="true"></i></span>
             </div>
             <div>
               <div id="deck-netflix-now" class="font-mono-data text-xl font-semibold text-[#141619]">Rp 337.769</div>
@@ -277,20 +407,32 @@
             </div>
           </div>
 
-          <!-- Deck Card 4: Adobe Creative Cloud Regional Price Dark Card -->
-          <div class="deck-card deck-card-4 min-w-[200px] lg:min-w-0 snap-center bg-[#141619] text-white rounded-2xl p-4 flex flex-col justify-between h-44 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.4)]">
+          <!-- Deck Card 3: YoY +% Jump -->
+          <div class="deck-card deck-card-3 min-w-[200px] lg:min-w-0 snap-center bg-[#141619] text-white rounded-2xl p-4 flex flex-col justify-between h-44 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.4)]">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-medium text-white/90">Adobe Creative Cloud</span>
-              <span class="w-2 h-2 rounded-full bg-[#CEFF2E]"></span>
+              <span class="text-[11px] font-medium text-white/75">Kenaikan YoY</span>
+              <span class="text-[10px] font-mono-data font-semibold bg-[#CEFF2E] text-[#141619] px-2 py-0.5 rounded-full">VS 2025</span>
             </div>
             <div>
-              <div id="deck-adobe-now" class="font-mono-data text-xl font-semibold text-[#CEFF2E]">Rp 1.125.896</div>
-              <div id="deck-adobe-diff" class="text-[11px] text-white/70 mt-1">Boncos +Rp 109.364</div>
+              <div id="deck-yoy-pct" class="font-headline text-3xl font-semibold text-white">+10.8%</div>
+              <div class="text-[11px] text-white/65 mt-1">Lebih mahal dari tahun lalu</div>
+            </div>
+          </div>
+
+          <!-- Deck Card 4: Adobe Creative Cloud Card -->
+          <div class="deck-card deck-card-4 min-w-[200px] lg:min-w-0 snap-center bg-white text-[#141619] rounded-2xl p-4 flex flex-col justify-between h-44 shadow-[0_18px_40px_-10px_rgba(11,99,206,0.4)]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#141619]">Adobe Creative Cloud</span>
+              <span class="w-6 h-6 rounded-full bg-[#0B63CE]/10 text-[#0B63CE] flex items-center justify-center"><i class="ph-duotone ph-currency-dollar text-sm" aria-hidden="true"></i></span>
+            </div>
+            <div>
+              <div id="deck-adobe-now" class="font-mono-data text-xl font-semibold text-[#141619]">Rp 793.342</div>
+              <div id="deck-adobe-diff" class="text-[11px] font-mono-data text-[#0B63CE] font-medium mt-1">+Rp 76.009 / bln</div>
             </div>
           </div>
 
           <!-- Deck Card 5: Spread +2% Card -->
-          <div class="deck-card deck-card-5 min-w-[200px] lg:min-w-0 snap-center glass-card rounded-2xl p-4 text-white flex flex-col justify-between h-44 shadow-lg">
+          <div class="hidden deck-card deck-card-5 min-w-[200px] lg:min-w-0 snap-center glass-card rounded-2xl p-4 text-white flex flex-col justify-between h-44 shadow-lg">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-medium text-white/85 uppercase tracking-wider">Fee Bank</span>
               <span class="text-[10px] font-mono-data bg-white/20 px-2 py-0.5 rounded-full">REALISTIS</span>
@@ -306,7 +448,7 @@
 
       <!-- Small Live API Status Line Below Cards -->
       <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-700 bg-white/75 backdrop-blur-md border border-white/80 rounded-full px-4 py-1.5 w-fit mx-auto shadow-sm">
-        <span id="hero-live-status" class="font-mono-data font-medium">⏳ Mengambil kurs live...</span>
+        <span id="hero-live-status" class="font-mono-data font-medium"><i class="ph-duotone ph-spinner-gap mr-1" aria-hidden="true"></i>Mengambil kurs live...</span>
         <span class="text-slate-300">•</span>
         <button
           id="hero-refresh-btn"
@@ -314,7 +456,7 @@
           onclick="fetchLiveRate(true)"
           class="font-medium text-[#0B63CE] hover:underline cursor-pointer"
         >
-          🔄 Refresh
+           <i class="ph-duotone ph-arrows-clockwise mr-1" aria-hidden="true"></i>Refresh
         </button>
       </div>
 
@@ -341,11 +483,11 @@
       <button type="button" onclick="quickSelectFromStrip(42.34, 'Adobe Creative Cloud')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
         <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Adobe CC
       </button>
-      <button type="button" onclick="quickSelectFromStrip(999, 'iPhone Impor')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> iPhone Impor
+      <button type="button" onclick="quickSelectFromStrip(999, 'iPhone')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> iPhone
       </button>
-      <button type="button" onclick="quickSelectFromStrip(1200, 'MacBook Impor')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> MacBook Impor
+      <button type="button" onclick="quickSelectFromStrip(1200, 'MacBook')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> MacBook
       </button>
     </div>
   </div>
@@ -366,28 +508,25 @@
           • KALKULATOR BONCOS
         </div>
         <h2 class="font-headline font-medium text-3xl sm:text-4xl md:text-[42px] leading-[1.18] text-[#141619]">
-          Lihat seberapa
-          <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#2B8AE8] text-white align-middle mx-1 shadow-sm">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
-          </span>
-          bengkak tagihan USD dan
-          <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#CEFF2E] text-[#141619] align-middle mx-1 shadow-sm">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-          </span>
+          Lihat seberapa bengkak
+          <i class="ph-duotone ph-chart-line-up text-[#2B8AE8] text-[0.82em] align-middle mx-1" aria-hidden="true"></i>
+          tagihan USD
+          <i class="ph-duotone ph-credit-card text-[#CEFF2E] text-[0.82em] align-middle mx-1" aria-hidden="true"></i>
+          dan
           <span class="text-slate-400">tipis dompetmu</span>
         </h2>
       </div>
 
-      <!-- Clean Control Bar -->
-      <div class="bg-[#F5F7FA] rounded-2xl p-5 sm:p-6 hairline-card space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:items-stretch">
+        <!-- Left Column: Exchange Rate Calculator -->
+        <div class="w-full h-full bg-[#F5F7FA] rounded-2xl p-5 sm:p-6 hairline-card space-y-5">
 
-        <!-- Row 1: USD Input & Preset Pills -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div class="lg:col-span-4 space-y-1.5">
+        <!-- Row 1: USD Input -->
+        <div class="space-y-1.5">
             <label for="usd-input" class="block text-xs font-medium text-slate-500">
               Nominal Harga (USD)
             </label>
-            <div class="relative flex items-center">
+            <div class="relative flex items-center bg-white border border-slate-200/90 rounded-xl focus-within:ring-2 focus-within:ring-[#0B63CE]/25 focus-within:border-[#0B63CE] transition-all overflow-hidden">
               <span class="absolute left-4 font-mono-data text-2xl font-medium text-slate-400 select-none">$</span>
               <input
                 id="usd-input"
@@ -395,32 +534,42 @@
                 min="1"
                 step="any"
                 value="42.34"
-                class="w-full pl-10 pr-16 py-3 font-mono-data text-2xl sm:text-3xl font-semibold bg-white border border-slate-200/90 rounded-xl text-[#141619] focus:outline-none focus:ring-2 focus:ring-[#0B63CE]/25 focus:border-[#0B63CE] transition-all"
+                class="w-full pl-10 pr-16 py-3 font-mono-data text-2xl sm:text-3xl font-semibold bg-transparent text-[#141619] focus:outline-none"
                 placeholder="42.34"
               />
               <span class="absolute right-3.5 font-mono-data text-[11px] font-semibold text-slate-400 bg-slate-100 px-2 py-1 rounded-md">
                 USD
               </span>
             </div>
-          </div>
+        </div>
 
-          <div class="lg:col-span-8 space-y-1.5">
-            <div class="text-xs font-medium text-slate-500">Preset Langganan &amp; Barang Impor</div>
-            <div id="preset-container" class="flex flex-wrap gap-2">
-              <!-- Populated by JS -->
+        <!-- Row 2: Horizontal Preset Badges -->
+        <div class="space-y-1.5">
+          <div class="text-xs font-medium text-slate-500">Preset Langganan &amp; Barang Impor</div>
+           <div class="flex items-center gap-2 -mx-1">
+             <button id="preset-prev" type="button" onclick="scrollPresets(-1)" aria-label="Geser preset ke kiri" class="flex-none w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-600 shadow-sm hover:text-[#141619] hover:border-slate-300 transition-colors cursor-pointer">
+               <i class="ph-duotone ph-caret-left text-base" aria-hidden="true"></i>
+             </button>
+            <div id="preset-scroll-wrap" class="preset-scroll-wrap">
+              <div id="preset-container" class="flex flex-nowrap gap-2 overflow-x-auto py-1 no-scrollbar">
+                <!-- Populated by JS -->
+              </div>
             </div>
-            <div class="text-[10px] text-slate-400">
-              Harga acuan bulanan Indonesia, diperiksa 10 Des 2026. Harga resmi dapat berubah karena paket, pajak, kanal pembayaran, atau promo.
-            </div>
+             <button id="preset-next" type="button" onclick="scrollPresets(1)" aria-label="Geser preset ke kanan" class="flex-none w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-600 shadow-sm hover:text-[#141619] hover:border-slate-300 transition-colors cursor-pointer">
+               <i class="ph-duotone ph-caret-right text-base" aria-hidden="true"></i>
+             </button>
+          </div>
+          <div class="text-[10px] text-slate-400">
+            Harga acuan bulanan Indonesia, diperiksa 10 Des 2026. Harga resmi dapat berubah karena paket, pajak, kanal pembayaran, atau promo.
           </div>
         </div>
 
-        <!-- Row 2: Segmented Toggles (Billing Mode + Baseline Year) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-200/70">
+        <!-- Row 3: Segmented Toggles (Billing Mode + Baseline Year) -->
+        <div class="grid grid-cols-1 gap-4 pt-4 border-t border-slate-200/70">
           <!-- Billing Mode -->
           <div class="space-y-1.5">
             <div class="text-xs font-medium text-slate-500">Periode Tagihan</div>
-            <div class="grid grid-cols-2 gap-1.5 bg-white p-1 rounded-xl border border-slate-200/80">
+              <div class="grid grid-cols-2 gap-1.5 bg-white p-1 rounded-xl border border-slate-200/80">
               <button
                 id="btn-bill-once"
                 type="button"
@@ -443,7 +592,23 @@
           <!-- Baseline Year -->
           <div class="space-y-1.5">
             <div class="text-xs font-medium text-slate-500">Bandingkan Dengan</div>
-            <div class="grid grid-cols-2 gap-1.5 bg-white p-1 rounded-xl border border-slate-200/80">
+            <div class="grid grid-cols-3 gap-1.5 bg-white p-1 rounded-xl border border-slate-200/80">
+              <button
+                id="btn-base-2021"
+                type="button"
+                onclick="setBaseline(2021)"
+                class="px-3 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-600 hover:text-[#141619]"
+              >
+                Des 2021 (<span id="label-rate-2021">14.278</span>)
+              </button>
+              <button
+                id="btn-base-2023"
+                type="button"
+                onclick="setBaseline(2023)"
+                class="px-3 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-600 hover:text-[#141619]"
+              >
+                Des 2023 (<span id="label-rate-2023">15.397</span>)
+              </button>
               <button
                 id="btn-base-2025"
                 type="button"
@@ -452,20 +617,12 @@
               >
                 Des 2025 (<span id="label-rate-2025">16.610</span>)
               </button>
-              <button
-                id="btn-base-2024"
-                type="button"
-                onclick="setBaseline(2024)"
-                class="px-3 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-600 hover:text-[#141619]"
-              >
-                Des 2024 (<span id="label-rate-2024">15.826</span>)
-              </button>
             </div>
           </div>
         </div>
 
-        <!-- Row 3: Spread Switch + Manual Rate Drawer Toggle -->
-        <div class="pt-4 border-t border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Row 4: Spread Switch -->
+        <div class="pt-4 border-t border-slate-200/70">
           <label class="flex items-center gap-3 cursor-pointer select-none">
             <input id="spread-toggle" type="checkbox" checked class="sr-only saas-switch-input" onchange="updateUI()" />
             <div class="saas-switch-track">
@@ -477,11 +634,14 @@
             </div>
           </label>
 
-          <button
-            type="button"
-            onclick="toggleManualRates()"
-            class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-slate-300 transition-colors cursor-pointer shrink-0"
-          >
+        </div>
+
+         <div class="flex justify-center pt-4 border-t border-slate-200/70">
+           <button
+             type="button"
+             onclick="toggleManualRates()"
+             class="inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 hover:text-[#141619] transition-colors cursor-pointer shrink-0"
+           >
             <span>Edit Kurs Manual</span>
             <span id="manual-arrow" class="text-[10px] text-slate-400">▼</span>
           </button>
@@ -525,11 +685,13 @@
         </div>
       </div>
 
-      <!-- 3-COLUMN ASYMMETRIC BENTO GRID (MIRRORING REFERENCE) -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Right Column: Three Summary Cards -->
+        <div class="grid grid-cols-1 gap-3 h-full">
 
+        <!-- Unified Dulu + Sekarang Wrapper -->
+        <div class="bg-white rounded-3xl p-2.5 hairline-card space-y-3">
         <!-- Column 1: Cobalt Blue Gradient Card with White Inner Bottom Stat Panel -->
-        <div class="rounded-3xl p-5 flex flex-col justify-between min-h-[270px] bg-gradient-to-br from-[#0B63CE] via-[#2B8AE8] to-[#58AEF5] text-white shadow-[0_16px_36px_-16px_rgba(11,99,206,0.45)]">
+        <div class="rounded-2xl p-4 flex flex-col justify-between bg-gradient-to-br from-[#0B63CE] via-[#2B8AE8] to-[#58AEF5] text-white shadow-[0_16px_36px_-16px_rgba(11,99,206,0.45)]">
           <div class="flex items-start justify-between gap-2">
             <div>
               <div id="res-past-label" class="text-xs font-mono-data uppercase tracking-wider text-white/80">DULU (DES 2025)</div>
@@ -541,7 +703,7 @@
           </div>
 
           <!-- White Inner Bottom Panel -->
-          <div class="bg-white text-[#141619] rounded-2xl p-4 sm:p-5 mt-8 shadow-sm">
+          <div class="bg-white text-[#141619] rounded-2xl p-3.5 mt-4 shadow-sm">
             <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Total Bayar Dulu</div>
             <div id="res-past-idr" class="font-mono-data text-2xl sm:text-3xl font-semibold tracking-tight text-[#141619] mt-1 break-words">
               Rp 1.016.532
@@ -553,8 +715,8 @@
         </div>
 
         <!-- Column 2: Clean Soft Gray #F5F7FA Card (SEKARANG) -->
-        <div class="bg-[#F5F7FA] rounded-3xl p-5 sm:p-6 hairline-card flex flex-col justify-between min-h-[270px]">
-          <div class="space-y-3">
+        <div class="bg-transparent rounded-2xl p-4 flex flex-col justify-between">
+          <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-mono-data uppercase tracking-wider text-slate-500">SEKARANG (DES 2026)</span>
               <span id="res-now-rate" class="font-mono-data text-[11px] font-semibold bg-white border border-slate-200 text-[#141619] px-2.5 py-1 rounded-full shrink-0">
@@ -569,7 +731,7 @@
             </div>
           </div>
 
-          <div class="pt-5 mt-5 border-t border-slate-200/80 space-y-1.5">
+          <div class="pt-3 mt-3 border-t border-slate-200/80 space-y-1.5">
             <div id="verdict-stamp" class="text-xs font-semibold text-[#0B63CE]">
               Fitur sama, harga naik sendiri
             </div>
@@ -578,11 +740,12 @@
             </p>
           </div>
         </div>
+        </div>
 
         <!-- Column 3: Vertically Stacked Acid Lime + Sleek Charcoal Cards -->
-        <div class="flex flex-col gap-4 min-h-[270px]">
+        <div class="flex flex-col gap-3">
           <!-- Top Card: Bright Acid Lime #CEFF2E -->
-          <div class="bg-[#CEFF2E] text-[#141619] rounded-3xl p-5 sm:p-6 flex-1 flex flex-col justify-between">
+          <div class="bg-[#CEFF2E] text-[#141619] rounded-3xl p-5 flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2">
               <span id="diff-tag" class="text-xs font-mono-data font-semibold uppercase tracking-wider text-[#141619]/75">
                 SELISIH BONCOS
@@ -592,7 +755,7 @@
               </span>
             </div>
             <div class="mt-4">
-              <div id="res-diff-idr" class="font-mono-data text-3xl sm:text-[34px] font-bold tracking-tight text-[#141619] break-words">
+              <div id="res-diff-idr" class="font-mono-data text-4xl sm:text-5xl font-bold tracking-tight text-[#141619] break-words">
                 +Rp 109.364
               </div>
               <div id="yearly-callout" class="text-xs text-[#141619]/75 mt-1.5 font-medium">
@@ -602,7 +765,7 @@
           </div>
 
           <!-- Bottom Card: Sleek Charcoal #141619 -->
-          <div class="bg-[#141619] text-white rounded-2xl px-5 py-4 flex items-center justify-between gap-3">
+          <div class="bg-[#141619] text-white rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
             <div>
               <div class="text-[11px] text-white/60 uppercase tracking-wider font-mono-data">Selisih / 1 USD</div>
               <div class="text-xs text-white/80 mt-0.5">Kenaikan kurs efektif</div>
@@ -613,6 +776,7 @@
           </div>
         </div>
 
+        </div>
       </div>
     </section>
 
@@ -624,7 +788,7 @@
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="space-y-1">
             <div class="text-[11px] font-mono-data font-medium uppercase tracking-[0.16em] text-slate-400">
-              • TREN 3 TAHUN
+              • TREN 2021–2026
             </div>
             <h3 class="font-headline font-medium text-2xl sm:text-3xl text-[#141619]">
               Harga barang yang sama, Rupiah makin tinggi
@@ -635,38 +799,56 @@
           </span>
         </div>
 
-        <!-- Clean Minimalist 3-Bar Chart -->
-        <div class="grid grid-cols-3 gap-4 sm:gap-10 items-end h-56 sm:h-64 pt-8 border-b border-slate-100">
-          <!-- 2024 Bar -->
+        <!-- Clean Minimalist 2021–2026 Bar Chart -->
+        <div class="overflow-x-auto no-scrollbar">
+        <div class="grid grid-cols-6 gap-2 sm:gap-5 items-end min-w-[680px] h-56 sm:h-64 pt-8 border-b border-slate-100">
           <div class="flex flex-col items-center justify-end h-full">
-            <div id="chart-val-2024" class="font-mono-data text-xs sm:text-sm font-medium text-slate-600 mb-2 text-center">Rp 968.551</div>
-            <div id="chart-bar-2024" class="w-full max-w-[120px] bg-slate-200/90 rounded-t-2xl transition-all duration-500 flex items-start justify-center pt-3" style="height: 58%;">
-              <span class="font-mono-data text-[10px] font-medium text-slate-500">BASE</span>
+            <div id="chart-val-2021" class="font-mono-data text-[10px] sm:text-xs font-medium text-slate-600 mb-2 text-center"></div>
+            <div id="chart-bar-2021" class="w-full max-w-[100px] bg-slate-200/90 rounded-t-xl transition-all duration-500 flex items-start justify-center pt-3" style="height: 45%;">
+              <span class="font-mono-data text-[9px] font-medium text-slate-500">BASE</span>
             </div>
           </div>
-
-          <!-- 2025 Bar -->
           <div class="flex flex-col items-center justify-end h-full">
-            <div id="chart-val-2025" class="font-mono-data text-xs sm:text-sm font-medium text-[#0B63CE] mb-2 text-center">Rp 1.016.532</div>
-            <div id="chart-bar-2025" class="w-full max-w-[120px] bg-gradient-to-t from-[#0B63CE] to-[#4DA3F2] rounded-t-2xl transition-all duration-500 flex items-start justify-center pt-3" style="height: 70%;">
-              <span id="chart-pct-2025" class="font-mono-data text-[10px] font-semibold text-white bg-white/20 px-2 py-0.5 rounded-full">+5.0%</span>
+            <div id="chart-val-2022" class="font-mono-data text-[10px] sm:text-xs font-medium text-slate-600 mb-2 text-center"></div>
+            <div id="chart-bar-2022" class="w-full max-w-[100px] bg-slate-300/90 rounded-t-xl transition-all duration-500 flex items-start justify-center pt-3" style="height: 65%;">
+              <span id="chart-pct-2022" class="font-mono-data text-[9px] font-semibold text-slate-600"></span>
             </div>
           </div>
-
-          <!-- 2026 Bar -->
           <div class="flex flex-col items-center justify-end h-full">
-            <div id="chart-val-2026" class="font-mono-data text-xs sm:text-sm font-semibold text-[#141619] mb-2 text-center">Rp 1.125.896</div>
-            <div id="chart-bar-2026" class="w-full max-w-[120px] bg-[#CEFF2E] rounded-t-2xl transition-all duration-500 flex items-start justify-center pt-3 shadow-[0_8px_24px_-8px_rgba(206,255,46,0.7)]" style="height: 92%;">
-              <span id="chart-pct-2026" class="font-mono-data text-[10px] font-bold text-[#CEFF2E] bg-[#141619] px-2 py-0.5 rounded-full">+16.2%</span>
+            <div id="chart-val-2023" class="font-mono-data text-[10px] sm:text-xs font-medium text-slate-600 mb-2 text-center"></div>
+            <div id="chart-bar-2023" class="w-full max-w-[100px] bg-slate-300/90 rounded-t-xl transition-all duration-500 flex items-start justify-center pt-3" style="height: 60%;">
+              <span id="chart-pct-2023" class="font-mono-data text-[9px] font-semibold text-slate-600"></span>
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-end h-full">
+            <div id="chart-val-2024" class="font-mono-data text-[10px] sm:text-xs font-medium text-slate-600 mb-2 text-center"></div>
+            <div id="chart-bar-2024" class="w-full max-w-[100px] bg-slate-200/90 rounded-t-xl transition-all duration-500 flex items-start justify-center pt-3" style="height: 58%;">
+              <span id="chart-pct-2024" class="font-mono-data text-[9px] font-medium text-slate-500"></span>
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-end h-full">
+            <div id="chart-val-2025" class="font-mono-data text-[10px] sm:text-xs font-medium text-[#0B63CE] mb-2 text-center"></div>
+            <div id="chart-bar-2025" class="w-full max-w-[100px] bg-gradient-to-t from-[#0B63CE] to-[#4DA3F2] rounded-t-xl transition-all duration-500 flex items-start justify-center pt-3" style="height: 70%;">
+              <span id="chart-pct-2025" class="font-mono-data text-[9px] font-semibold text-white bg-white/20 px-1.5 py-0.5 rounded-full"></span>
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-end h-full">
+            <div id="chart-val-2026" class="font-mono-data text-[10px] sm:text-xs font-semibold text-[#141619] mb-2 text-center"></div>
+            <div id="chart-bar-2026" class="w-full max-w-[100px] bg-[#CEFF2E] rounded-t-xl transition-all duration-500 flex items-start justify-center pt-3 shadow-[0_8px_24px_-8px_rgba(206,255,46,0.7)]" style="height: 92%;">
+              <span id="chart-pct-2026" class="font-mono-data text-[9px] font-bold text-[#CEFF2E] bg-[#141619] px-1.5 py-0.5 rounded-full"></span>
             </div>
           </div>
         </div>
 
         <!-- X-Axis Labels -->
-        <div class="grid grid-cols-3 gap-4 sm:gap-10 text-center font-mono-data text-xs text-slate-500">
+        <div class="grid grid-cols-6 gap-2 sm:gap-5 min-w-[680px] text-center font-mono-data text-[10px] sm:text-xs text-slate-500">
+          <div>Des 2021</div>
+          <div>Des 2022</div>
+          <div>Des 2023</div>
           <div>Des 2024</div>
           <div>Des 2025</div>
           <div class="font-semibold text-[#141619]">Sekarang</div>
+        </div>
         </div>
       </div>
     </section>
@@ -681,34 +863,8 @@
           • DAMPAK HARIAN
         </div>
         <h2 class="font-headline font-medium text-3xl sm:text-4xl leading-[1.15] text-[#141619]">
-          Selisih kurs yang melayang setara dengan
+          Selisih kurs yang melayang<br />setara dengan
         </h2>
-        <p class="text-sm text-slate-500 leading-relaxed">
-          Bagikan perbandingan ini ke media sosial atau simpan sebagai kartu ringkasan PNG yang rapi.
-        </p>
-
-        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <!-- Dark Charcoal Pill CTA with Circular Lime Arrow -->
-          <button
-            type="button"
-            onclick="downloadMemeCard()"
-            class="inline-flex items-center gap-2.5 bg-[#141619] hover:bg-slate-800 text-white rounded-full pl-5 pr-2 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm"
-          >
-            <span>Download Kartu PNG</span>
-            <span class="w-7 h-7 rounded-full bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-sm font-bold leading-none">
-              ↗
-            </span>
-          </button>
-
-          <!-- Soft Gray / White Bordered Pill CTA -->
-          <button
-            type="button"
-            onclick="copyCaption()"
-            class="inline-flex items-center gap-2 bg-white hover:bg-[#F5F7FA] text-[#141619] border border-slate-200 rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition-all cursor-pointer"
-          >
-            <span>Copy Caption X / Threads</span>
-          </button>
-        </div>
       </div>
 
       <!-- 4-Column Clean White Bento Cards -->
@@ -716,7 +872,7 @@
         <!-- Es Kopi Susu -->
         <div class="bg-white rounded-2xl p-5 hairline-card flex flex-col justify-between min-h-[175px]">
           <div class="w-9 h-9 rounded-xl bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-base">
-            ☕
+              <i class="ph-duotone ph-coffee text-lg" aria-hidden="true"></i>
           </div>
           <div class="mt-6">
             <div id="eq-kopi" class="font-mono-data text-2xl sm:text-3xl font-semibold text-[#141619]">4</div>
@@ -728,7 +884,7 @@
         <!-- Indomie Goreng -->
         <div class="bg-white rounded-2xl p-5 hairline-card flex flex-col justify-between min-h-[175px]">
           <div class="w-9 h-9 rounded-xl bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-base">
-            🍜
+              <i class="ph-duotone ph-bowl-food text-lg" aria-hidden="true"></i>
           </div>
           <div class="mt-6">
             <div id="eq-indomie" class="font-mono-data text-2xl sm:text-3xl font-semibold text-[#141619]">31</div>
@@ -740,7 +896,7 @@
         <!-- Nasi Padang Komplit -->
         <div class="bg-white rounded-2xl p-5 hairline-card flex flex-col justify-between min-h-[175px]">
           <div class="w-9 h-9 rounded-xl bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-base">
-            🍛
+              <i class="ph-duotone ph-bowl-food text-lg" aria-hidden="true"></i>
           </div>
           <div class="mt-6">
             <div id="eq-padang" class="font-mono-data text-2xl sm:text-3xl font-semibold text-[#141619]">3.6</div>
@@ -752,13 +908,40 @@
         <!-- Pertamax -->
         <div class="bg-white rounded-2xl p-5 hairline-card flex flex-col justify-between min-h-[175px]">
           <div class="w-9 h-9 rounded-xl bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-base">
-            ⛽
+              <i class="ph-duotone ph-gas-pump text-lg" aria-hidden="true"></i>
           </div>
           <div class="mt-6">
             <div id="eq-pertamax" class="font-mono-data text-2xl sm:text-3xl font-semibold text-[#141619]">8.1</div>
             <div class="text-sm font-medium text-[#141619] mt-1">Pertamax</div>
             <div class="text-xs text-slate-400 mt-0.5 font-mono-data">Rp 13.500 / liter</div>
           </div>
+        </div>
+      </div>
+
+      <div class="text-center max-w-xl mx-auto space-y-4">
+        <p class="text-sm text-slate-500 leading-relaxed">
+          Bagikan perbandingan ini ke media sosial atau simpan sebagai kartu<br />ringkasan PNG yang rapi.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="downloadMemeCard()"
+            class="inline-flex items-center gap-2.5 bg-[#141619] hover:bg-slate-800 text-white rounded-full pl-5 pr-2 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm"
+          >
+            <span>Download Gambar PNG</span>
+            <span class="w-7 h-7 rounded-full bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-sm font-bold leading-none">
+              <i class="ph-duotone ph-download-simple text-base" aria-hidden="true"></i>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onclick="copyCaption()"
+            class="inline-flex items-center gap-2 bg-white hover:bg-[#F5F7FA] text-[#141619] border border-slate-200 rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition-all cursor-pointer"
+          >
+            <span>Copy Caption X / Threads</span>
+          </button>
         </div>
       </div>
     </section>
@@ -795,6 +978,9 @@
   <script>
     // 1. STATE & BENCHMARKS
     const DEFAULT_RATES = {
+      2021: 14278,
+      2022: 15731,
+      2023: 15397,
       2024: 15826,
       2025: 16610,
       now: 18397
@@ -810,27 +996,27 @@
       liveSource: 'Offline Default',
       liveUpdated: 'Des 2026',
       isLiveSuccess: false,
-      rates: { ...DEFAULT_RATES }
+       rates: { ...DEFAULT_RATES }
     };
 
-    // Harga bulanan Indonesia / ekuivalen USD pada kurs referensi Rp18.397.
+    // Harga regional disimpan dalam IDR; item impor/langganan global tetap dalam USD.
     // Harga dapat berubah menurut paket, kanal pembelian, pajak, dan promo.
     const PRESETS = [
-      { label: 'Netflix Basic (Rp65.000)', name: 'Netflix Basic', value: 3.53 },
-      { label: 'Spotify Standard (Rp59.900)', name: 'Spotify Standard', value: 3.26 },
-      { label: 'YouTube Premium (Rp69.900)', name: 'YouTube Premium', value: 3.80 },
-      { label: 'Google One 100 GB (Rp32.000)', name: 'Google One 100 GB', value: 1.74 },
-      { label: 'iCloud+ 50 GB (Rp15.000)', name: 'iCloud+ 50 GB', value: 0.82 },
-      { label: 'Disney+ Standard (Rp119.000)', name: 'Disney+ Standard', value: 6.47 },
-      { label: 'Viu Premium (Rp54.000)', name: 'Viu Premium', value: 2.94 },
-      { label: 'Canva Pro (Rp95.000)', name: 'Canva Pro', value: 5.16 },
+      { label: 'Netflix Basic (Rp65.000)', name: 'Netflix Basic', value: 3.53, currency: 'IDR', regionalIDR: 65000 },
+      { label: 'Spotify Standard (Rp59.900)', name: 'Spotify Standard', value: 3.26, currency: 'IDR', regionalIDR: 59900 },
+      { label: 'YouTube Premium (Rp69.900)', name: 'YouTube Premium', value: 3.80, currency: 'IDR', regionalIDR: 69900 },
+      { label: 'Google One 100 GB (Rp32.000)', name: 'Google One 100 GB', value: 1.74, currency: 'IDR', regionalIDR: 32000 },
+      { label: 'iCloud+ 50 GB (Rp15.000)', name: 'iCloud+ 50 GB', value: 0.82, currency: 'IDR', regionalIDR: 15000 },
+      { label: 'Disney+ Standard (Rp119.000)', name: 'Disney+ Standard', value: 6.47, currency: 'IDR', regionalIDR: 119000 },
+      { label: 'Viu Premium (Rp54.000)', name: 'Viu Premium', value: 2.94, currency: 'IDR', regionalIDR: 54000 },
+      { label: 'Canva Pro (Rp95.000)', name: 'Canva Pro', value: 5.16, currency: 'IDR', regionalIDR: 95000 },
       { label: 'ChatGPT Plus ($20)', name: 'ChatGPT Plus', value: 20 },
-      { label: 'Microsoft 365 Personal (Rp135.999)', name: 'Microsoft 365 Personal', value: 7.39 },
-      { label: 'Adobe Creative Cloud (Rp779.000)', name: 'Adobe Creative Cloud', value: 42.34 },
+      { label: 'Microsoft 365 Personal (Rp135.999)', name: 'Microsoft 365 Personal', value: 7.39, currency: 'IDR', regionalIDR: 135999 },
+      { label: 'Adobe Creative Cloud (Rp779.000)', name: 'Adobe Creative Cloud', value: 42.34, currency: 'IDR', regionalIDR: 779000 },
       { label: 'Freepik ($24)', name: 'Freepik', value: 24 },
       { label: 'Figma Professional ($16)', name: 'Figma Professional', value: 16 },
-      { label: 'iPhone Impor ($999)', name: 'iPhone Impor', value: 999 },
-      { label: 'MacBook Impor ($1,200)', name: 'MacBook Impor', value: 1200 }
+      { label: 'iPhone ($999)', name: 'iPhone', value: 999 },
+      { label: 'MacBook ($1,200)', name: 'MacBook', value: 1200 }
     ];
 
     const STAPLES = {
@@ -864,7 +1050,7 @@
       const heroStatus = document.getElementById('hero-live-status');
       const refreshBtn = document.getElementById('hero-refresh-btn');
 
-      heroStatus.textContent = '⏳ Mengambil kurs live...';
+      heroStatus.innerHTML = '<i class="ph-duotone ph-spinner-gap mr-1" aria-hidden="true"></i>Mengambil kurs live...';
       refreshBtn.disabled = true;
 
       let fetchedRate = null;
@@ -911,7 +1097,7 @@
         state.isLiveSuccess = true;
         document.getElementById('input-rate-now').value = fetchedRate;
 
-        heroStatus.textContent = `🟢 Live API • Diperbarui ${updatedDate} (${sourceName})`;
+        heroStatus.innerHTML = `<i class="ph-duotone ph-check-circle mr-1" aria-hidden="true"></i>Live API • Diperbarui ${updatedDate} (${sourceName})`;
         if (showNotify) showToast(`Kurs live diperbarui: ${formatIDR(fetchedRate)}`);
       } else {
         state.liveRate = DEFAULT_RATES.now;
@@ -921,7 +1107,7 @@
         state.isLiveSuccess = false;
         document.getElementById('input-rate-now').value = DEFAULT_RATES.now;
 
-        heroStatus.textContent = `🟠 Mode Offline • Default ${formatIDR(DEFAULT_RATES.now)}`;
+        heroStatus.innerHTML = `<i class="ph-duotone ph-warning-circle mr-1" aria-hidden="true"></i>Mode Offline • Default ${formatIDR(DEFAULT_RATES.now)}`;
         if (showNotify) showToast('API tidak terjangkau, menggunakan kurs default.');
       }
 
@@ -946,6 +1132,29 @@
       document.getElementById('usd-input').value = val;
       renderPresets();
       updateUI();
+    }
+
+    function scrollPresets(direction) {
+      const container = document.getElementById('preset-container');
+      container.scrollBy({
+        left: direction * 260,
+        behavior: 'smooth'
+      });
+      window.setTimeout(updatePresetArrows, 300);
+    }
+
+    function updatePresetArrows() {
+      const container = document.getElementById('preset-container');
+      const scrollWrap = document.getElementById('preset-scroll-wrap');
+      if (!container) return;
+      document.getElementById('preset-prev').disabled = container.scrollLeft <= 1;
+      document.getElementById('preset-next').disabled =
+        container.scrollLeft + container.clientWidth >= container.scrollWidth - 1;
+      scrollWrap.classList.toggle('has-left-fade', container.scrollLeft > 1);
+      scrollWrap.classList.toggle(
+        'has-right-fade',
+        container.scrollLeft + container.clientWidth < container.scrollWidth - 1
+      );
     }
 
     function quickSelectFromStrip(val, name) {
@@ -996,7 +1205,7 @@
       showToast(`Reset ke kurs live: ${formatIDR(state.liveRate)}`);
     }
 
-    // 5. RENDER PRESET PILLS
+    // 5. RENDER PRESET BADGES
     function renderPresets() {
       const container = document.getElementById('preset-container');
       container.innerHTML = PRESETS.map(item => {
@@ -1008,31 +1217,39 @@
           <button
             type="button"
             onclick="selectPreset(${item.value}, '${item.name.replace(/'/g, "\\'")}')"
-            class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${classes}"
+            class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-medium border transition-all cursor-pointer ${classes}"
           >
             ${item.label}
           </button>
         `;
       }).join('');
+      updatePresetArrows();
+      if (!container.dataset.bound) {
+        container.addEventListener('scroll', updatePresetArrows, { passive: true });
+        container.dataset.bound = 'true';
+      }
     }
-
     // 6. CORE CALCULATIONS
     function getComputedData() {
-      const usdUnit = Math.max(0, parseFloat(state.usdAmount) || 0);
+      const activePreset = PRESETS.find(item => item.name === state.activeItemName);
       const multiplier = state.billingMode === 'yearly' ? 12 : 1;
-      const totalUsd = usdUnit * multiplier;
-
       const baseRate = state.rates[state.baselineYear];
       const nowRate = state.rates.now;
       const spreadFactor = state.useSpread ? 1.02 : 1.0;
-
       const effectiveBaseRate = baseRate * spreadFactor;
       const effectiveNowRate = nowRate * spreadFactor;
-
+      const regionalIDR = activePreset?.currency === 'IDR' ? activePreset.regionalIDR : null;
+      const isRegional = Number.isFinite(regionalIDR);
+      const usdUnit = isRegional
+        ? regionalIDR / effectiveNowRate
+        : Math.max(0, parseFloat(state.usdAmount) || 0);
+      const totalUsd = usdUnit * multiplier;
       const pastIDR = totalUsd * effectiveBaseRate;
-      const nowIDR = totalUsd * effectiveNowRate;
+      const nowIDR = isRegional ? regionalIDR * multiplier : totalUsd * effectiveNowRate;
       const diffIDR = nowIDR - pastIDR;
-      const perUsdDiff = effectiveNowRate - effectiveBaseRate;
+      const perUsdDiff = isRegional
+        ? (nowIDR / Math.max(totalUsd, 1)) - effectiveBaseRate
+        : effectiveNowRate - effectiveBaseRate;
       const pctChange = baseRate > 0 ? ((nowRate - baseRate) / baseRate) * 100 : 0;
 
       const idr2024 = totalUsd * state.rates[2024] * spreadFactor;
@@ -1042,6 +1259,9 @@
         usdUnit,
         multiplier,
         totalUsd,
+        activePreset,
+        isRegional,
+        regionalIDR,
         baseRate,
         nowRate,
         spreadFactor,
@@ -1096,17 +1316,27 @@
       const yoyVs2025 = ((state.rates.now - state.rates[2025]) / state.rates[2025]) * 100;
       document.getElementById('deck-yoy-pct').textContent = `${yoyVs2025 >= 0 ? '+' : ''}${yoyVs2025.toFixed(1)}%`;
 
-      const netflixUsd = PRESETS.find(item => item.name === 'Netflix Basic').value;
-      const netflixNow = netflixUsd * data.effectiveNowRate;
-      const netflixDiff = netflixUsd * (data.effectiveNowRate - state.rates[2025] * data.spreadFactor);
+      const netflixPreset = PRESETS.find(item => item.name === 'Netflix Basic');
+      const netflixUsd = netflixPreset.currency === 'IDR'
+        ? netflixPreset.regionalIDR / data.effectiveNowRate
+        : netflixPreset.value;
+      const netflixNow = netflixPreset.currency === 'IDR'
+        ? netflixPreset.regionalIDR
+        : netflixUsd * data.effectiveNowRate;
+      const netflixDiff = netflixNow - (netflixUsd * state.rates[2025] * data.spreadFactor);
       document.getElementById('deck-netflix-now').textContent = formatIDR(netflixNow);
       document.getElementById('deck-netflix-diff').textContent = `${netflixDiff >= 0 ? '+' : '-'}${formatIDR(Math.abs(netflixDiff))} / bln`;
 
-      const adobeUsd = PRESETS.find(item => item.name === 'Adobe Creative Cloud').value;
-      const adobeNow = adobeUsd * data.effectiveNowRate;
-      const adobeDiff = adobeUsd * (data.effectiveNowRate - state.rates[2025] * data.spreadFactor);
+      const adobePreset = PRESETS.find(item => item.name === 'Adobe Creative Cloud');
+      const adobeUsd = adobePreset.currency === 'IDR'
+        ? adobePreset.regionalIDR / data.effectiveNowRate
+        : adobePreset.value;
+      const adobeNow = adobePreset.currency === 'IDR'
+        ? adobePreset.regionalIDR
+        : adobeUsd * data.effectiveNowRate;
+      const adobeDiff = adobeNow - (adobeUsd * state.rates[2025] * data.spreadFactor);
       document.getElementById('deck-adobe-now').textContent = formatIDR(adobeNow);
-      document.getElementById('deck-adobe-diff').textContent = `Boncos ${adobeDiff >= 0 ? '+' : '-'}${formatIDR(Math.abs(adobeDiff))}`;
+      document.getElementById('deck-adobe-diff').textContent = `${adobeDiff >= 0 ? '+' : '-'}${formatIDR(Math.abs(adobeDiff))} / bln`;
 
       document.getElementById('deck-spread-val').textContent = state.useSpread ? '+2.0%' : '0.0%';
 
@@ -1117,11 +1347,13 @@
       document.getElementById('btn-bill-once').className = !isYearly ? activeSeg : inactiveSeg;
       document.getElementById('btn-bill-yearly').className = isYearly ? activeSeg : inactiveSeg;
 
+      document.getElementById('btn-base-2021').className = state.baselineYear === 2021 ? activeSeg : inactiveSeg;
+      document.getElementById('btn-base-2023').className = state.baselineYear === 2023 ? activeSeg : inactiveSeg;
       document.getElementById('btn-base-2025').className = state.baselineYear === 2025 ? activeSeg : inactiveSeg;
-      document.getElementById('btn-base-2024').className = state.baselineYear === 2024 ? activeSeg : inactiveSeg;
 
       document.getElementById('label-rate-2025').textContent = Math.round(state.rates[2025]).toLocaleString('id-ID');
-      document.getElementById('label-rate-2024').textContent = Math.round(state.rates[2024]).toLocaleString('id-ID');
+      document.getElementById('label-rate-2021').textContent = Math.round(state.rates[2021]).toLocaleString('id-ID');
+      document.getElementById('label-rate-2023').textContent = Math.round(state.rates[2023]).toLocaleString('id-ID');
 
       // Bento Card 1 (DULU)
       const itemTitle = state.activeItemName
@@ -1171,15 +1403,20 @@
     }
 
     function updateChart(data) {
-      const v24 = data.idr2024;
-      const v25 = data.idr2025;
-      const v26 = data.idrNow;
+      const values = {
+        2021: data.totalUsd * state.rates[2021] * data.spreadFactor,
+        2022: data.totalUsd * state.rates[2022] * data.spreadFactor,
+        2023: data.totalUsd * state.rates[2023] * data.spreadFactor,
+        2024: data.idr2024,
+        2025: data.idr2025,
+        2026: data.idrNow
+      };
 
-      document.getElementById('chart-val-2024').textContent = formatIDR(v24);
-      document.getElementById('chart-val-2025').textContent = formatIDR(v25);
-      document.getElementById('chart-val-2026').textContent = formatIDR(v26);
+      Object.entries(values).forEach(([year, value]) => {
+        document.getElementById(`chart-val-${year}`).textContent = formatIDR(value);
+      });
 
-      const maxVal = Math.max(v24, v25, v26, 1);
+      const maxVal = Math.max(...Object.values(values), 1);
       const minFloor = maxVal * 0.65;
       const calcHeight = (val) => {
         if (maxVal <= minFloor) return 60;
@@ -1187,14 +1424,15 @@
         return Math.max(30, Math.min(96, Math.round(ratio * 64 + 30)));
       };
 
-      document.getElementById('chart-bar-2024').style.height = `${calcHeight(v24)}%`;
-      document.getElementById('chart-bar-2025').style.height = `${calcHeight(v25)}%`;
-      document.getElementById('chart-bar-2026').style.height = `${calcHeight(v26)}%`;
+      Object.keys(values).forEach(year => {
+        document.getElementById(`chart-bar-${year}`).style.height = `${calcHeight(values[year])}%`;
+      });
 
-      const pct25 = v24 > 0 ? ((v25 - v24) / v24) * 100 : 0;
-      const pct26 = v24 > 0 ? ((v26 - v24) / v24) * 100 : 0;
-      document.getElementById('chart-pct-2025').textContent = `${pct25 >= 0 ? '+' : ''}${pct25.toFixed(1)}%`;
-      document.getElementById('chart-pct-2026').textContent = `${pct26 >= 0 ? '+' : ''}${pct26.toFixed(1)}%`;
+      const baseValue = values[2021];
+      [2022, 2023, 2024, 2025, 2026].forEach(year => {
+        const pct = baseValue > 0 ? ((values[year] - baseValue) / baseValue) * 100 : 0;
+        document.getElementById(`chart-pct-${year}`).textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
+      });
     }
 
     // 8. COPY CAPTION FOR X / THREADS
@@ -1384,6 +1622,35 @@
       }, 2600);
     }
 
+    const HERO_WORDS = [
+      { text: 'ChatGPT', icon: 'ph-robot' },
+      { text: 'iCloud', icon: 'ph-cloud' },
+      { text: 'Figma', icon: 'ph-shapes' },
+      { text: 'Adobe CC', icon: 'ph-sparkle' },
+      { text: 'iPhone', icon: 'ph-device-mobile' }
+    ];
+    let heroWordIndex = 0;
+    let heroWordTimer = null;
+
+    function animateHeroWord() {
+      const target = document.getElementById('hero-rotating-word');
+      if (!target) return;
+      const word = HERO_WORDS[heroWordIndex];
+      const icon = document.getElementById('hero-rotating-icon');
+      if (icon) icon.className = `ph-duotone ${word.icon} text-[0.72em] text-[#CEFF2E]`;
+      target.innerHTML = [...word.text].map((letter, index) =>
+        `<span class="hero-letter" style="animation-delay:${index * 55}ms">${letter === ' ' ? '&nbsp;' : letter}</span>`
+      ).join('');
+      heroWordIndex = (heroWordIndex + 1) % HERO_WORDS.length;
+    }
+
+    function startHeroWordRotation() {
+      clearInterval(heroWordTimer);
+      heroWordTimer = document.hidden ? null : setInterval(animateHeroWord, 2800);
+    }
+
+    document.addEventListener('visibilitychange', startHeroWordRotation);
+
     // 11. INIT
     document.getElementById('usd-input').addEventListener('input', (e) => {
       state.usdAmount = parseFloat(e.target.value) || 0;
@@ -1397,6 +1664,8 @@
       renderPresets();
       updateUI();
       fetchLiveRate(false);
+      animateHeroWord();
+      startHeroWordRotation();
     });
   </script>
 </body>
