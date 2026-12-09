@@ -277,10 +277,10 @@
             </div>
           </div>
 
-          <!-- Deck Card 4: Adobe CC $60 Dark Card -->
+          <!-- Deck Card 4: Adobe Creative Cloud Regional Price Dark Card -->
           <div class="deck-card deck-card-4 min-w-[200px] lg:min-w-0 snap-center bg-[#141619] text-white rounded-2xl p-4 flex flex-col justify-between h-44 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.4)]">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-medium text-white/90">Adobe CC $60</span>
+              <span class="text-xs font-medium text-white/90">Adobe Creative Cloud</span>
               <span class="w-2 h-2 rounded-full bg-[#CEFF2E]"></span>
             </div>
             <div>
@@ -326,7 +326,7 @@
        ========================================= -->
   <div class="border-b border-slate-100 bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-slate-400">
-      <button type="button" onclick="quickSelectFromStrip(18, 'Langganan Netflix')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
+      <button type="button" onclick="quickSelectFromStrip(3.53, 'Netflix Basic')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
         <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Netflix
       </button>
       <button type="button" onclick="quickSelectFromStrip(24, 'Freepik')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
@@ -335,10 +335,10 @@
       <button type="button" onclick="quickSelectFromStrip(20, 'ChatGPT Plus')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
         <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> ChatGPT Plus
       </button>
-      <button type="button" onclick="quickSelectFromStrip(15, 'Figma Pro')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
+      <button type="button" onclick="quickSelectFromStrip(16, 'Figma Professional')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
         <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Figma Pro
       </button>
-      <button type="button" onclick="quickSelectFromStrip(60, 'Adobe CC')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
+      <button type="button" onclick="quickSelectFromStrip(42.34, 'Adobe Creative Cloud')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
         <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Adobe CC
       </button>
       <button type="button" onclick="quickSelectFromStrip(999, 'iPhone Impor')" class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-[#141619] transition-colors cursor-pointer">
@@ -394,9 +394,9 @@
                 type="number"
                 min="1"
                 step="any"
-                value="60"
+                value="42.34"
                 class="w-full pl-10 pr-16 py-3 font-mono-data text-2xl sm:text-3xl font-semibold bg-white border border-slate-200/90 rounded-xl text-[#141619] focus:outline-none focus:ring-2 focus:ring-[#0B63CE]/25 focus:border-[#0B63CE] transition-all"
-                placeholder="60"
+                placeholder="42.34"
               />
               <span class="absolute right-3.5 font-mono-data text-[11px] font-semibold text-slate-400 bg-slate-100 px-2 py-1 rounded-md">
                 USD
@@ -408,6 +408,9 @@
             <div class="text-xs font-medium text-slate-500">Preset Langganan &amp; Barang Impor</div>
             <div id="preset-container" class="flex flex-wrap gap-2">
               <!-- Populated by JS -->
+            </div>
+            <div class="text-[10px] text-slate-400">
+              Harga acuan bulanan Indonesia, diperiksa 10 Des 2026. Harga resmi dapat berubah karena paket, pajak, kanal pembayaran, atau promo.
             </div>
           </div>
         </div>
@@ -530,7 +533,7 @@
           <div class="flex items-start justify-between gap-2">
             <div>
               <div id="res-past-label" class="text-xs font-mono-data uppercase tracking-wider text-white/80">DULU (DES 2025)</div>
-              <div id="res-item-subtitle" class="text-sm font-medium text-white mt-0.5">Adobe CC ($60)</div>
+              <div id="res-item-subtitle" class="text-sm font-medium text-white mt-0.5">Adobe Creative Cloud ($42.34)</div>
             </div>
             <span id="res-past-rate" class="font-mono-data text-[11px] bg-white/20 backdrop-blur-md border border-white/25 px-2.5 py-1 rounded-full shrink-0">
               Rp 16.942
@@ -628,7 +631,7 @@
             </h3>
           </div>
           <span id="chart-badge-item" class="font-mono-data text-xs text-slate-600 bg-[#F5F7FA] border border-slate-200/80 px-3 py-1.5 rounded-full">
-            Adobe CC • $60 USD
+            Adobe Creative Cloud • $42.34 USD
           </span>
         </div>
 
@@ -799,8 +802,8 @@
 
     const state = {
       baselineYear: 2025,
-      usdAmount: 60,
-      activeItemName: 'Adobe CC',
+      usdAmount: 42.34,
+      activeItemName: 'Adobe Creative Cloud',
       billingMode: 'once', // 'once' | 'yearly'
       useSpread: true,
       liveRate: DEFAULT_RATES.now,
@@ -810,12 +813,22 @@
       rates: { ...DEFAULT_RATES }
     };
 
+    // Harga bulanan Indonesia / ekuivalen USD pada kurs referensi Rp18.397.
+    // Harga dapat berubah menurut paket, kanal pembelian, pajak, dan promo.
     const PRESETS = [
-      { label: 'Langganan Netflix ($18)', name: 'Langganan Netflix', value: 18 },
-      { label: 'Freepik ($24)', name: 'Freepik', value: 24 },
+      { label: 'Netflix Basic (Rp65.000)', name: 'Netflix Basic', value: 3.53 },
+      { label: 'Spotify Standard (Rp59.900)', name: 'Spotify Standard', value: 3.26 },
+      { label: 'YouTube Premium (Rp69.900)', name: 'YouTube Premium', value: 3.80 },
+      { label: 'Google One 100 GB (Rp32.000)', name: 'Google One 100 GB', value: 1.74 },
+      { label: 'iCloud+ 50 GB (Rp15.000)', name: 'iCloud+ 50 GB', value: 0.82 },
+      { label: 'Disney+ Standard (Rp119.000)', name: 'Disney+ Standard', value: 6.47 },
+      { label: 'Viu Premium (Rp54.000)', name: 'Viu Premium', value: 2.94 },
+      { label: 'Canva Pro (Rp95.000)', name: 'Canva Pro', value: 5.16 },
       { label: 'ChatGPT Plus ($20)', name: 'ChatGPT Plus', value: 20 },
-      { label: 'Figma Pro ($15)', name: 'Figma Pro', value: 15 },
-      { label: 'Adobe CC ($60)', name: 'Adobe CC', value: 60 },
+      { label: 'Microsoft 365 Personal (Rp135.999)', name: 'Microsoft 365 Personal', value: 7.39 },
+      { label: 'Adobe Creative Cloud (Rp779.000)', name: 'Adobe Creative Cloud', value: 42.34 },
+      { label: 'Freepik ($24)', name: 'Freepik', value: 24 },
+      { label: 'Figma Professional ($16)', name: 'Figma Professional', value: 16 },
       { label: 'iPhone Impor ($999)', name: 'iPhone Impor', value: 999 },
       { label: 'MacBook Impor ($1,200)', name: 'MacBook Impor', value: 1200 }
     ];
@@ -1083,13 +1096,15 @@
       const yoyVs2025 = ((state.rates.now - state.rates[2025]) / state.rates[2025]) * 100;
       document.getElementById('deck-yoy-pct').textContent = `${yoyVs2025 >= 0 ? '+' : ''}${yoyVs2025.toFixed(1)}%`;
 
-      const netflixNow = 18 * data.effectiveNowRate;
-      const netflixDiff = 18 * (data.effectiveNowRate - state.rates[2025] * data.spreadFactor);
+      const netflixUsd = PRESETS.find(item => item.name === 'Netflix Basic').value;
+      const netflixNow = netflixUsd * data.effectiveNowRate;
+      const netflixDiff = netflixUsd * (data.effectiveNowRate - state.rates[2025] * data.spreadFactor);
       document.getElementById('deck-netflix-now').textContent = formatIDR(netflixNow);
       document.getElementById('deck-netflix-diff').textContent = `${netflixDiff >= 0 ? '+' : '-'}${formatIDR(Math.abs(netflixDiff))} / bln`;
 
-      const adobeNow = 60 * data.effectiveNowRate;
-      const adobeDiff = 60 * (data.effectiveNowRate - state.rates[2025] * data.spreadFactor);
+      const adobeUsd = PRESETS.find(item => item.name === 'Adobe Creative Cloud').value;
+      const adobeNow = adobeUsd * data.effectiveNowRate;
+      const adobeDiff = adobeUsd * (data.effectiveNowRate - state.rates[2025] * data.spreadFactor);
       document.getElementById('deck-adobe-now').textContent = formatIDR(adobeNow);
       document.getElementById('deck-adobe-diff').textContent = `Boncos ${adobeDiff >= 0 ? '+' : '-'}${formatIDR(Math.abs(adobeDiff))}`;
 
