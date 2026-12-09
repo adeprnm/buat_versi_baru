@@ -944,7 +944,7 @@
          4. MINIMALIST YEARLY TREND CHART SECTION
          ========================================= -->
     <section id="grafik" class="reveal-section scroll-mt-10">
-      <div class="bg-white rounded-3xl p-6 sm:p-8 hairline-card space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 hairline-card space-y-6 sm:space-y-7">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="space-y-1">
             <div class="text-[11px] font-mono-data font-medium uppercase tracking-[0.16em] text-slate-400">
@@ -961,7 +961,7 @@
 
         <!-- Clean Minimalist 2021–2026 Bar Chart -->
         <div class="feather-overflow overflow-x-auto no-scrollbar">
-        <div class="grid grid-cols-6 gap-2 sm:gap-5 items-end min-w-[680px] h-56 sm:h-64 pt-8 border-b border-slate-100">
+        <div class="grid grid-cols-6 gap-2 sm:gap-5 items-end min-w-[680px] h-48 sm:h-56 pt-4 sm:pt-6 border-b border-slate-100">
           <div class="flex flex-col items-center justify-end h-full">
             <div id="chart-val-2021" class="font-mono-data text-[10px] sm:text-xs font-medium text-slate-600 mb-2 text-center"></div>
             <div id="chart-bar-2021" class="w-full max-w-[100px] bg-slate-200/90 rounded-t-xl transition-all duration-500 flex items-start justify-center pt-3" style="height: 45%;">
@@ -1630,13 +1630,7 @@
       ctx.closePath();
     }
 
-    async function downloadMemeCard() {
-      try {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
-      } catch (e) {}
-
+    function downloadMemeCard() {
       const canvas = document.getElementById('meme-canvas');
       const ctx = canvas.getContext('2d');
       const data = getComputedData();
@@ -1759,7 +1753,10 @@
       const link = document.createElement('a');
       link.download = `boncoskurs-${Date.now()}.png`;
       link.href = canvas.toDataURL('image/png');
+      link.style.display = 'none';
+      document.body.appendChild(link);
       link.click();
+      link.remove();
 
       showToast('Kartu PNG 1080×1080 berhasil diunduh!');
     }
