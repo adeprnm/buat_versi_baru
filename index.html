@@ -1864,7 +1864,9 @@
       ctx.fillStyle = 'rgba(255,255,255,0.22)';
       ctx.fill();
       ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(itemLabel, 92, 286);
+      ctx.textAlign = 'center';
+      ctx.fillText(itemLabel, 72 + itemBadgeWidth / 2, 286);
+      ctx.textAlign = 'left';
 
       // Middle Row: Two Bento Cards (DULU vs SEKARANG)
       // Frosted glass comparison cards
