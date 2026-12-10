@@ -271,6 +271,10 @@
       .chart-marquee-track {
         animation-play-state: paused;
       }
+
+      .deck-marquee-track {
+        animation-play-state: paused;
+      }
     }
 
     @media (prefers-reduced-transparency: reduce) {
@@ -432,6 +436,46 @@
       perspective: 1200px;
     }
 
+    .deck-scroll-viewport {
+      overflow: hidden;
+    }
+
+    .deck-marquee-track {
+      display: flex;
+      width: max-content;
+    }
+
+    .deck-marquee-set {
+      flex: none;
+    }
+
+    @media (max-width: 1023px) {
+      .deck-marquee-track {
+        animation: deck-marquee 32s linear infinite;
+        will-change: transform;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .deck-marquee-track {
+        width: 100%;
+      }
+
+      .deck-marquee-set {
+        width: 100%;
+      }
+
+      .deck-marquee-set[aria-hidden="true"] {
+        display: none;
+      }
+    }
+
+    @keyframes deck-marquee {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
     @media (min-width: 1024px) {
       .deck-card-1 {
         transform: rotateY(16deg) translateY(14px) scale(0.94);
@@ -582,7 +626,9 @@
 
       <!-- Floating Perspective Card Deck (5 Sleek Live Snapshot Cards) -->
       <div class="deck-wrapper max-w-5xl mx-auto mt-12 sm:mt-14">
-          <div class="feather-overflow flex lg:grid lg:grid-cols-4 gap-3.5 sm:gap-4 overflow-x-auto lg:overflow-visible no-scrollbar pb-4 pt-2 px-1 snap-x">
+        <div class="deck-scroll-viewport">
+          <div id="deck-marquee-track" class="deck-marquee-track">
+          <div class="deck-marquee-set flex lg:grid lg:grid-cols-4 gap-3.5 sm:gap-4 pb-4 pt-2 px-1">
 
           <!-- Deck Card 1: Live USD/IDR Rate -->
           <div class="deck-card deck-card-1 min-w-[200px] lg:min-w-0 snap-center glass-card rounded-2xl p-4 text-white flex flex-col justify-between h-44 shadow-lg">
@@ -644,12 +690,14 @@
             </div>
           </div>
 
+          </div>
+          </div>
         </div>
       </div>
 
       <!-- Small Live API Status Line Below Cards -->
-      <div class="mt-4 inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-slate-700 bg-white/75 backdrop-blur-md border border-white/80 rounded-full px-2.5 sm:px-4 py-1.5 mx-auto shadow-sm">
-        <span id="hero-live-status" class="max-w-full text-center font-mono-data font-medium whitespace-normal break-words"><i class="ph-duotone ph-spinner-gap mr-1" aria-hidden="true"></i>Mengambil kurs live...</span>
+      <div class="mt-4 flex w-full max-w-[720px] items-center gap-2 text-[11px] sm:text-xs text-slate-700 bg-white/75 backdrop-blur-md border border-white/80 rounded-full px-3 sm:px-4 py-1.5 mx-auto shadow-sm">
+        <span id="hero-live-status" class="min-w-0 flex-1 text-left font-mono-data font-medium whitespace-normal break-words"><i class="ph-duotone ph-spinner-gap mr-1" aria-hidden="true"></i>Mengambil kurs live...</span>
         <span class="text-slate-300">•</span>
         <button
           id="hero-refresh-btn"
@@ -708,12 +756,12 @@
           • KALKULATOR BONCOS
         </div>
         <h2 class="font-headline font-medium text-3xl sm:text-4xl md:text-[42px] leading-[1.18] text-[#141619]">
-          Lihat seberapa bengkak
+            Lihat seberapa bengkak
           <i class="ph-duotone ph-chart-line-up text-[#2B8AE8] text-[0.82em] align-middle mx-1" aria-hidden="true"></i>
           tagihan USD
           <i class="ph-duotone ph-credit-card text-[#CEFF2E] text-[0.82em] align-middle mx-1" aria-hidden="true"></i>
           dan
-          <span class="text-slate-400">tipis dompetmu</span>
+           <span class="text-slate-400">tipis dompetmu.</span>
         </h2>
       </div>
 
@@ -723,7 +771,7 @@
 
         <div class="space-y-1 pb-4 border-b border-slate-200/70">
           <h3 class="font-headline text-lg sm:text-xl font-semibold tracking-tight text-[#141619]">
-            Kalkulator Harga
+            Kalkulator Harga.
           </h3>
           <p class="text-xs sm:text-sm text-slate-500">
             Hitung dampak kurs USD ke pengeluaran Rupiahmu.
@@ -1000,7 +1048,7 @@
               • TREN 2021–2026
             </div>
             <h3 class="font-headline font-medium text-2xl sm:text-3xl text-[#141619]">
-              Harga barang yang sama, Rupiah makin tinggi
+              Harga barang yang sama, Rupiah makin tinggi.
             </h3>
           </div>
           <span id="chart-badge-item" class="font-mono-data text-xs text-slate-600 bg-[#F5F7FA] border border-slate-200/80 px-3 py-1.5 rounded-full">
@@ -1076,7 +1124,7 @@
           • DAMPAK HARIAN
         </div>
         <h2 class="font-headline font-medium text-3xl sm:text-4xl leading-[1.15] text-[#141619]">
-          Selisih kurs yang melayang<br />setara dengan
+           Selisih kurs yang melayang<br />setara dengan…
         </h2>
       </div>
 
@@ -1084,7 +1132,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Es Kopi Susu -->
         <div class="bg-white rounded-2xl p-5 hairline-card flex flex-col justify-between min-h-[175px]">
-          <div class="w-9 h-9 rounded-xl bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-base">
+          <div class="self-end w-9 h-9 rounded-xl bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-base">
               <i class="ph-duotone ph-coffee text-lg" aria-hidden="true"></i>
           </div>
           <div class="mt-6">
@@ -1096,7 +1144,7 @@
 
         <!-- Indomie Goreng -->
         <div class="bg-white rounded-2xl p-5 hairline-card flex flex-col justify-between min-h-[175px]">
-          <div class="w-9 h-9 rounded-xl bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-base">
+          <div class="self-end w-9 h-9 rounded-xl bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-base">
               <i class="ph-duotone ph-bowl-food text-lg" aria-hidden="true"></i>
           </div>
           <div class="mt-6">
@@ -1108,7 +1156,7 @@
 
         <!-- Nasi Padang Komplit -->
         <div class="bg-white rounded-2xl p-5 hairline-card flex flex-col justify-between min-h-[175px]">
-          <div class="w-9 h-9 rounded-xl bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-base">
+          <div class="self-end w-9 h-9 rounded-xl bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-base">
               <i class="ph-duotone ph-bowl-food text-lg" aria-hidden="true"></i>
           </div>
           <div class="mt-6">
@@ -1120,7 +1168,7 @@
 
         <!-- Pertamax -->
         <div class="bg-white rounded-2xl p-5 hairline-card flex flex-col justify-between min-h-[175px]">
-          <div class="w-9 h-9 rounded-xl bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-base">
+          <div class="self-end w-9 h-9 rounded-xl bg-[#CEFF2E] text-[#141619] flex items-center justify-center text-base">
               <i class="ph-duotone ph-gas-pump text-lg" aria-hidden="true"></i>
           </div>
           <div class="mt-6">
@@ -1363,10 +1411,20 @@
 
     function scrollPresets(direction) {
       const container = document.getElementById('preset-container');
-      container.scrollBy({
-        left: direction * 260,
-        behavior: 'smooth'
-      });
+      const maxScroll = container.scrollWidth - container.clientWidth;
+      const atStart = container.scrollLeft <= 1;
+      const atEnd = container.scrollLeft >= maxScroll - 1;
+
+      if (direction > 0 && atEnd) {
+        container.scrollTo({ left: 0, behavior: 'smooth' });
+      } else if (direction < 0 && atStart) {
+        container.scrollTo({ left: maxScroll, behavior: 'smooth' });
+      } else {
+        container.scrollBy({
+          left: direction * 260,
+          behavior: 'smooth'
+        });
+      }
       window.setTimeout(updatePresetArrows, 300);
     }
 
@@ -1374,9 +1432,6 @@
       const container = document.getElementById('preset-container');
       const scrollWrap = document.getElementById('preset-scroll-wrap');
       if (!container) return;
-      document.getElementById('preset-prev').disabled = container.scrollLeft <= 1;
-      document.getElementById('preset-next').disabled =
-        container.scrollLeft + container.clientWidth >= container.scrollWidth - 1;
       scrollWrap.classList.toggle('has-left-fade', container.scrollLeft > 1);
       scrollWrap.classList.toggle(
         'has-right-fade',
@@ -1534,13 +1589,18 @@
       state.useSpread = document.getElementById('spread-toggle').checked;
       const data = getComputedData();
       const isYearly = state.billingMode === 'yearly';
+      const setDeckText = (id, value) => {
+        document.querySelectorAll(`[id="${id}"]`).forEach((element) => {
+          element.textContent = value;
+        });
+      };
 
       // Navbar & Hero Floating Deck Sync
       document.getElementById('nav-live-rate').textContent = formatIDR(state.rates.now);
-      document.getElementById('deck-live-rate').textContent = formatIDR(state.rates.now);
+      setDeckText('deck-live-rate', formatIDR(state.rates.now));
 
       const yoyVs2025 = ((state.rates.now - state.rates[2025]) / state.rates[2025]) * 100;
-      document.getElementById('deck-yoy-pct').textContent = `${yoyVs2025 >= 0 ? '+' : ''}${yoyVs2025.toFixed(1)}%`;
+      setDeckText('deck-yoy-pct', `${yoyVs2025 >= 0 ? '+' : ''}${yoyVs2025.toFixed(1)}%`);
 
       const netflixPreset = PRESETS.find(item => item.name === 'Netflix Basic');
       const netflixUsd = netflixPreset.currency === 'IDR'
@@ -1550,8 +1610,8 @@
         ? netflixPreset.regionalIDR
         : netflixUsd * data.effectiveNowRate;
       const netflixDiff = netflixNow - (netflixUsd * state.rates[2025] * data.spreadFactor);
-      document.getElementById('deck-netflix-now').textContent = formatIDR(netflixNow);
-      document.getElementById('deck-netflix-diff').textContent = `${netflixDiff >= 0 ? '+' : '-'}${formatIDR(Math.abs(netflixDiff))} / bln`;
+      setDeckText('deck-netflix-now', formatIDR(netflixNow));
+      setDeckText('deck-netflix-diff', `${netflixDiff >= 0 ? '+' : '-'}${formatIDR(Math.abs(netflixDiff))} / bln`);
 
       const adobePreset = PRESETS.find(item => item.name === 'Adobe Creative Cloud');
       const adobeUsd = adobePreset.currency === 'IDR'
@@ -1561,10 +1621,11 @@
         ? adobePreset.regionalIDR
         : adobeUsd * data.effectiveNowRate;
       const adobeDiff = adobeNow - (adobeUsd * state.rates[2025] * data.spreadFactor);
-      document.getElementById('deck-adobe-now').textContent = formatIDR(adobeNow);
-      document.getElementById('deck-adobe-diff').textContent = `${adobeDiff >= 0 ? '+' : '-'}${formatIDR(Math.abs(adobeDiff))} / bln`;
+      setDeckText('deck-adobe-now', formatIDR(adobeNow));
+      setDeckText('deck-adobe-diff', `${adobeDiff >= 0 ? '+' : '-'}${formatIDR(Math.abs(adobeDiff))} / bln`);
 
-      document.getElementById('deck-spread-val').textContent = state.useSpread ? '+2.0%' : '0.0%';
+      setDeckText('deck-spread-val', state.useSpread ? '+2.0%' : '0.0%');
+      ensureDeckMarquee();
 
       // Segmented Toggle Styles
       const activeSeg = 'px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-[#141619] text-white';
@@ -1673,6 +1734,15 @@
       const track = document.getElementById('chart-marquee-track');
       const original = track?.querySelector('.chart-marquee-set');
       if (!track || !original || track.querySelector('.chart-marquee-set[aria-hidden="true"]')) return;
+      const clone = original.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    }
+
+    function ensureDeckMarquee() {
+      const track = document.getElementById('deck-marquee-track');
+      const original = track?.querySelector('.deck-marquee-set');
+      if (!track || !original || track.querySelector('.deck-marquee-set[aria-hidden="true"]')) return;
       const clone = original.cloneNode(true);
       clone.setAttribute('aria-hidden', 'true');
       track.appendChild(clone);
