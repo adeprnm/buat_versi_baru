@@ -1422,7 +1422,17 @@
 
     function quickSelectFromStrip(val, name) {
       selectPreset(val, name);
-      document.getElementById('kalkulator').scrollIntoView({ behavior: 'smooth' });
+      scrollToSection('kalkulator');
+    }
+
+    function scrollToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start'
+      });
     }
 
     function toggleManualRates() {
@@ -1450,7 +1460,7 @@
       updateUI();
       showToast('Simulasi aktif: 1 USD = Rp 20.000');
       if (scrollToCalc) {
-        document.getElementById('kalkulator').scrollIntoView({ behavior: 'smooth' });
+        scrollToSection('kalkulator');
       }
     }
 
@@ -2048,6 +2058,36 @@
     }
 
     document.addEventListener('visibilitychange', startHeroWordRotation);
+
+    // Smooth navigation for section links and the brand link.
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+
+      const hash = link.getAttribute('href');
+      if (!hash) return;
+      const target = hash === '#' ? null : document.querySelector(hash);
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      event.preventDefault();
+      if (target) {
+        target.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start'
+        });
+      } else if (hash === '#') {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+      }
+
+      if (hash !== '#') {
+        history.pushState(null, '', hash);
+      } else {
+        history.pushState(null, '', window.location.pathname + window.location.search);
+      }
+    });
 
     // 11. INIT
     document.getElementById('usd-input').addEventListener('input', (e) => {
