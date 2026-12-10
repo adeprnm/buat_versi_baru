@@ -822,7 +822,7 @@
                 onclick="setBillingMode('yearly')"
                 class="px-3 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-600 hover:text-[#141619]"
               >
-                Langganan Tahunan (×12)
+                 Langganan Tahunan (−20%)
               </button>
             </div>
           </div>
@@ -1271,8 +1271,8 @@
       { label: 'Adobe Creative Cloud (Rp779.000)', name: 'Adobe Creative Cloud', value: 42.34, currency: 'IDR', regionalIDR: 779000 },
       { label: 'Freepik ($24)', name: 'Freepik', value: 24 },
       { label: 'Figma Professional ($16)', name: 'Figma Professional', value: 16 },
-      { label: 'iPhone ($999)', name: 'iPhone', value: 999 },
-      { label: 'MacBook ($1,200)', name: 'MacBook', value: 1200 }
+      { label: 'iPhone ($999)', name: 'iPhone', value: 999, oneTime: true },
+      { label: 'MacBook ($1,200)', name: 'MacBook', value: 1200, oneTime: true }
     ];
 
     const STAPLES = {
@@ -1494,7 +1494,10 @@
     // 6. CORE CALCULATIONS
     function getComputedData() {
       const activePreset = PRESETS.find(item => item.name === state.activeItemName);
-      const multiplier = state.billingMode === 'yearly' ? 12 : 1;
+      // Estimasi paket tahunan: 12 bulan dengan diskon 20%.
+      // Barang satu kali beli tidak dikalikan ketika mode tahunan dipilih.
+      const isOneTime = activePreset?.oneTime === true;
+      const multiplier = state.billingMode === 'yearly' && !isOneTime ? 12 * 0.8 : 1;
       const baseRate = state.rates[state.baselineYear];
       const nowRate = state.rates.now;
       const spreadFactor = state.useSpread ? 1.02 : 1.0;
@@ -1521,8 +1524,9 @@
         usdUnit,
         multiplier,
         totalUsd,
-        activePreset,
-        isRegional,
+         activePreset,
+         isOneTime,
+         isRegional,
         regionalIDR,
         baseRate,
         nowRate,
@@ -1651,8 +1655,10 @@
       document.getElementById('diff-tag').textContent = isYearly ? 'BONCOS 1 TAHUN' : 'SELISIH BONCOS';
       document.getElementById('diff-percent-badge').textContent = `${data.pctChange >= 0 ? '+' : ''}${data.pctChange.toFixed(1)}%`;
       document.getElementById('res-diff-idr').textContent = `${sign}${formatIDR(Math.abs(data.diffIDR))}`;
-      document.getElementById('yearly-callout').textContent = isYearly
-        ? `Akumulasi ${sign}${formatIDR(Math.abs(data.diffIDR) / 12)}/bulan × 12 bulan.`
+      document.getElementById('yearly-callout').textContent = isYearly && !data.isOneTime
+        ? 'Estimasi paket tahunan setelah diskon 20% dibanding harga bulanan.'
+        : isYearly && data.isOneTime
+          ? 'Barang satu kali beli tidak menggunakan harga tahunan.'
         : 'Ekstra Rupiah yang melayang cuma gara-gara kurs.';
 
       const perUsdSign = data.perUsdDiff >= 0 ? '+' : '-';
