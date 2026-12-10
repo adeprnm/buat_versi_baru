@@ -1750,15 +1750,27 @@
       ctx.font = '500 20px "Geist Mono", monospace';
       ctx.fillText(`1 USD = ${formatIDR(state.rates.now)} (${state.liveUpdated}) ${state.useSpread ? '• Termasuk +2% spread' : ''}`, 92, 994);
 
-      const link = document.createElement('a');
-      link.download = `boncoskurs-${Date.now()}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.style.display = 'none';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          showToast('Gagal membuat kartu PNG.');
+          return;
+        }
 
-      showToast('Kartu PNG 1080×1080 berhasil diunduh!');
+        const link = document.createElement('a');
+        const objectUrl = URL.createObjectURL(blob);
+        link.download = `boncoskurs-${Date.now()}.png`;
+        link.href = objectUrl;
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+
+        window.setTimeout(() => {
+          link.remove();
+          URL.revokeObjectURL(objectUrl);
+        }, 1500);
+
+        showToast('Kartu PNG 1080×1080 berhasil diunduh!');
+      }, 'image/png');
     }
 
     // 10. TOAST HELPER
