@@ -220,25 +220,6 @@
       opacity: 1;
     }
 
-    @media (max-width: 1023px) {
-      .feather-overflow {
-        -webkit-mask-image: linear-gradient(
-          90deg,
-          transparent 0,
-          #000 22px,
-          #000 calc(100% - 22px),
-          transparent 100%
-        );
-        mask-image: linear-gradient(
-          90deg,
-          transparent 0,
-          #000 22px,
-          #000 calc(100% - 22px),
-          transparent 100%
-        );
-      }
-    }
-
     :focus-visible {
       outline: 3px solid rgba(11, 99, 206, 0.45);
       outline-offset: 3px;
@@ -437,7 +418,7 @@
     }
 
     .deck-scroll-viewport {
-      overflow: hidden;
+      overflow: visible;
     }
 
     .deck-marquee-track {
@@ -1041,7 +1022,7 @@
          4. MINIMALIST YEARLY TREND CHART SECTION
          ========================================= -->
     <section id="grafik" class="reveal-section scroll-mt-10">
-      <div class="bg-white rounded-3xl p-6 sm:p-8 hairline-card space-y-6 sm:space-y-7">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 hairline-card space-y-6 sm:space-y-7 overflow-hidden">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="space-y-1">
             <div class="text-[11px] font-mono-data font-medium uppercase tracking-[0.16em] text-slate-400">
@@ -1057,7 +1038,7 @@
         </div>
 
         <!-- Clean Minimalist 2021–2026 Bar Chart -->
-        <div class="feather-overflow overflow-x-auto no-scrollbar">
+        <div class="relative">
         <div id="chart-marquee-track" class="chart-marquee-track">
         <div class="chart-marquee-set">
         <div class="grid grid-cols-6 gap-2 sm:gap-5 items-end min-w-[680px] h-48 sm:h-56 pt-4 sm:pt-6 border-b border-slate-100">
