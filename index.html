@@ -125,6 +125,45 @@
       pointer-events: none;
     }
 
+    .chart-marquee-track {
+      display: flex;
+      width: max-content;
+    }
+
+    .chart-marquee-set {
+      flex: none;
+      width: 680px;
+      padding-right: 24px;
+    }
+
+    @media (max-width: 767px) {
+      .chart-marquee-track {
+        animation: chart-marquee 28s linear infinite;
+        will-change: transform;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .chart-marquee-track {
+        width: 100%;
+      }
+
+      .chart-marquee-set {
+        width: 100%;
+        padding-right: 0;
+      }
+
+      .chart-marquee-set[aria-hidden="true"] {
+        display: none;
+      }
+    }
+
+    @keyframes chart-marquee {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
     @keyframes app-marquee {
       to {
         transform: translateX(-50%);
@@ -226,6 +265,10 @@
       }
 
       .marquee-track {
+        animation-play-state: paused;
+      }
+
+      .chart-marquee-track {
         animation-play-state: paused;
       }
     }
@@ -569,7 +612,7 @@
           <div class="deck-card deck-card-3 min-w-[200px] lg:min-w-0 snap-center bg-[#141619] text-white rounded-2xl p-4 flex flex-col justify-between h-44 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.4)]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-medium text-white/75">Kenaikan YoY</span>
-              <span class="text-[10px] font-mono-data font-semibold bg-[#CEFF2E] text-[#141619] px-2 py-0.5 rounded-full">VS 2025</span>
+              <span class="text-[11px] font-mono-data font-semibold bg-[#CEFF2E] text-[#141619] px-2 py-0.5 rounded-full">VS 2025</span>
             </div>
             <div>
               <div id="deck-yoy-pct" class="font-headline text-3xl font-semibold text-white">+10.8%</div>
@@ -593,7 +636,7 @@
           <div class="hidden deck-card deck-card-5 min-w-[200px] lg:min-w-0 snap-center glass-card rounded-2xl p-4 text-white flex flex-col justify-between h-44 shadow-lg">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-medium text-white/85 uppercase tracking-wider">Fee Bank</span>
-              <span class="text-[10px] font-mono-data bg-white/20 px-2 py-0.5 rounded-full">REALISTIS</span>
+              <span class="text-[11px] font-mono-data bg-white/20 px-2 py-0.5 rounded-full">REALISTIS</span>
             </div>
             <div>
               <div id="deck-spread-val" class="font-mono-data text-2xl font-semibold">+2.0%</div>
@@ -605,8 +648,8 @@
       </div>
 
       <!-- Small Live API Status Line Below Cards -->
-      <div class="mt-4 inline-flex max-w-full flex-nowrap items-center justify-center gap-1.5 sm:gap-2 text-[9px] sm:text-xs text-slate-700 bg-white/75 backdrop-blur-md border border-white/80 rounded-full px-2.5 sm:px-4 py-1.5 mx-auto shadow-sm">
-        <span id="hero-live-status" class="font-mono-data font-medium whitespace-nowrap"><i class="ph-duotone ph-spinner-gap mr-1" aria-hidden="true"></i>Mengambil kurs live...</span>
+      <div class="mt-4 inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-slate-700 bg-white/75 backdrop-blur-md border border-white/80 rounded-full px-2.5 sm:px-4 py-1.5 mx-auto shadow-sm">
+        <span id="hero-live-status" class="max-w-full text-center font-mono-data font-medium whitespace-normal break-words"><i class="ph-duotone ph-spinner-gap mr-1" aria-hidden="true"></i>Mengambil kurs live...</span>
         <span class="text-slate-300">•</span>
         <button
           id="hero-refresh-btn"
@@ -725,7 +768,7 @@
                <i class="ph-duotone ph-caret-right text-base" aria-hidden="true"></i>
              </button>
           </div>
-          <div class="text-[10px] text-slate-400">
+          <div class="text-[11px] text-slate-400">
             Harga acuan bulanan Indonesia, diperiksa 10 Des 2026. Harga resmi dapat berubah karena paket, pajak, kanal pembayaran, atau promo.
           </div>
         </div>
@@ -809,7 +852,7 @@
              class="inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 hover:text-[#141619] transition-colors cursor-pointer shrink-0"
            >
             <span>Edit Kurs Manual</span>
-            <span id="manual-arrow" class="text-[10px] text-slate-400">▼</span>
+            <span id="manual-arrow" class="text-[11px] text-slate-400">▼</span>
           </button>
         </div>
 
@@ -967,53 +1010,57 @@
 
         <!-- Clean Minimalist 2021–2026 Bar Chart -->
         <div class="feather-overflow overflow-x-auto no-scrollbar">
+        <div id="chart-marquee-track" class="chart-marquee-track">
+        <div class="chart-marquee-set">
         <div class="grid grid-cols-6 gap-2 sm:gap-5 items-end min-w-[680px] h-48 sm:h-56 pt-4 sm:pt-6 border-b border-slate-100">
           <div class="flex flex-col items-center justify-end h-full">
-            <div id="chart-val-2021" class="font-mono-data text-[10px] sm:text-xs font-medium text-slate-600 mb-2 text-center"></div>
+            <div id="chart-val-2021" class="font-mono-data text-[11px] sm:text-xs font-medium text-slate-600 mb-2 text-center"></div>
             <div id="chart-bar-2021" class="w-full max-w-[100px] bg-slate-200/90 rounded-t-xl transition-all duration-500 flex items-start justify-center pt-3" style="height: 45%;">
-              <span class="font-mono-data text-[9px] font-medium text-slate-500">BASE</span>
+              <span class="font-mono-data text-[11px] font-medium text-slate-500">BASE</span>
             </div>
           </div>
           <div class="flex flex-col items-center justify-end h-full">
-            <div id="chart-val-2022" class="font-mono-data text-[10px] sm:text-xs font-medium text-slate-600 mb-2 text-center"></div>
+            <div id="chart-val-2022" class="font-mono-data text-[11px] sm:text-xs font-medium text-slate-600 mb-2 text-center"></div>
             <div id="chart-bar-2022" class="w-full max-w-[100px] bg-slate-300/90 rounded-t-xl transition-all duration-500 flex items-start justify-center pt-3" style="height: 65%;">
-              <span id="chart-pct-2022" class="font-mono-data text-[9px] font-semibold text-slate-600"></span>
+              <span id="chart-pct-2022" class="font-mono-data text-[11px] font-semibold text-slate-600"></span>
             </div>
           </div>
           <div class="flex flex-col items-center justify-end h-full">
-            <div id="chart-val-2023" class="font-mono-data text-[10px] sm:text-xs font-medium text-slate-600 mb-2 text-center"></div>
+            <div id="chart-val-2023" class="font-mono-data text-[11px] sm:text-xs font-medium text-slate-600 mb-2 text-center"></div>
             <div id="chart-bar-2023" class="w-full max-w-[100px] bg-slate-300/90 rounded-t-xl transition-all duration-500 flex items-start justify-center pt-3" style="height: 60%;">
-              <span id="chart-pct-2023" class="font-mono-data text-[9px] font-semibold text-slate-600"></span>
+              <span id="chart-pct-2023" class="font-mono-data text-[11px] font-semibold text-slate-600"></span>
             </div>
           </div>
           <div class="flex flex-col items-center justify-end h-full">
-            <div id="chart-val-2024" class="font-mono-data text-[10px] sm:text-xs font-medium text-slate-600 mb-2 text-center"></div>
+            <div id="chart-val-2024" class="font-mono-data text-[11px] sm:text-xs font-medium text-slate-600 mb-2 text-center"></div>
             <div id="chart-bar-2024" class="w-full max-w-[100px] bg-slate-200/90 rounded-t-xl transition-all duration-500 flex items-start justify-center pt-3" style="height: 58%;">
-              <span id="chart-pct-2024" class="font-mono-data text-[9px] font-medium text-slate-500"></span>
+              <span id="chart-pct-2024" class="font-mono-data text-[11px] font-medium text-slate-500"></span>
             </div>
           </div>
           <div class="flex flex-col items-center justify-end h-full">
-            <div id="chart-val-2025" class="font-mono-data text-[10px] sm:text-xs font-medium text-[#0B63CE] mb-2 text-center"></div>
+            <div id="chart-val-2025" class="font-mono-data text-[11px] sm:text-xs font-medium text-[#0B63CE] mb-2 text-center"></div>
             <div id="chart-bar-2025" class="w-full max-w-[100px] bg-gradient-to-t from-[#0B63CE] to-[#4DA3F2] rounded-t-xl transition-all duration-500 flex items-start justify-center pt-3" style="height: 70%;">
-              <span id="chart-pct-2025" class="font-mono-data text-[9px] font-semibold text-white bg-white/20 px-1.5 py-0.5 rounded-full"></span>
+              <span id="chart-pct-2025" class="font-mono-data text-[11px] font-semibold text-white bg-white/20 px-1.5 py-0.5 rounded-full"></span>
             </div>
           </div>
           <div class="flex flex-col items-center justify-end h-full">
-            <div id="chart-val-2026" class="font-mono-data text-[10px] sm:text-xs font-semibold text-[#141619] mb-2 text-center"></div>
+            <div id="chart-val-2026" class="font-mono-data text-[11px] sm:text-xs font-semibold text-[#141619] mb-2 text-center"></div>
             <div id="chart-bar-2026" class="w-full max-w-[100px] bg-[#CEFF2E] rounded-t-xl transition-all duration-500 flex items-start justify-center pt-3 shadow-[0_8px_24px_-8px_rgba(206,255,46,0.7)]" style="height: 92%;">
-              <span id="chart-pct-2026" class="font-mono-data text-[9px] font-bold text-[#CEFF2E] bg-[#141619] px-1.5 py-0.5 rounded-full"></span>
+              <span id="chart-pct-2026" class="font-mono-data text-[11px] font-bold text-[#CEFF2E] bg-[#141619] px-1.5 py-0.5 rounded-full"></span>
             </div>
           </div>
         </div>
 
         <!-- X-Axis Labels -->
-        <div class="grid grid-cols-6 gap-2 sm:gap-5 min-w-[680px] text-center font-mono-data text-[10px] sm:text-xs text-slate-500">
+        <div class="grid grid-cols-6 gap-2 sm:gap-5 min-w-[680px] text-center font-mono-data text-[11px] sm:text-xs text-slate-500">
           <div>Des 2021</div>
           <div>Des 2022</div>
           <div>Des 2023</div>
           <div>Des 2024</div>
           <div>Des 2025</div>
           <div class="font-semibold text-[#141619]">Sekarang</div>
+        </div>
+        </div>
         </div>
         </div>
       </div>
@@ -1592,7 +1639,9 @@
       };
 
       Object.entries(values).forEach(([year, value]) => {
-        document.getElementById(`chart-val-${year}`).textContent = formatIDR(value);
+        document.querySelectorAll(`[id="chart-val-${year}"]`).forEach((element) => {
+          element.textContent = formatIDR(value);
+        });
       });
 
       const maxVal = Math.max(...Object.values(values), 1);
@@ -1604,14 +1653,29 @@
       };
 
       Object.keys(values).forEach(year => {
-        document.getElementById(`chart-bar-${year}`).style.height = `${calcHeight(values[year])}%`;
+        document.querySelectorAll(`[id="chart-bar-${year}"]`).forEach((element) => {
+          element.style.height = `${calcHeight(values[year])}%`;
+        });
       });
 
       const baseValue = values[2021];
       [2022, 2023, 2024, 2025, 2026].forEach(year => {
         const pct = baseValue > 0 ? ((values[year] - baseValue) / baseValue) * 100 : 0;
-        document.getElementById(`chart-pct-${year}`).textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
+        document.querySelectorAll(`[id="chart-pct-${year}"]`).forEach((element) => {
+          element.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
+        });
       });
+
+      ensureChartMarquee();
+    }
+
+    function ensureChartMarquee() {
+      const track = document.getElementById('chart-marquee-track');
+      const original = track?.querySelector('.chart-marquee-set');
+      if (!track || !original || track.querySelector('.chart-marquee-set[aria-hidden="true"]')) return;
+      const clone = original.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
     }
 
     // 8. COPY CAPTION FOR X / THREADS
