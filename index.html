@@ -92,6 +92,12 @@
       border-color: var(--hairline) !important;
     }
 
+    .png-preview-backdrop {
+      background: rgba(20, 22, 25, 0.64);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
     .marquee-shell {
       overflow: hidden;
       position: relative;
@@ -1086,10 +1092,10 @@
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
           <button
             type="button"
-            onclick="downloadMemeCard()"
+            onclick="previewMemeCard()"
             class="inline-flex items-center gap-2.5 bg-[#141619] hover:bg-slate-800 text-white rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm"
           >
-            <span>Download Gambar PNG</span>
+            <span>Preview Gambar PNG</span>
             <i class="ph-duotone ph-download-simple text-base text-[#CEFF2E]" aria-hidden="true"></i>
           </button>
 
@@ -1127,8 +1133,24 @@
     <span id="saas-toast-text">Tercopy!</span>
   </div>
 
-  <!-- Offscreen Canvas for 1080x1080 Shareable Card -->
-  <canvas id="meme-canvas" width="1080" height="1080" class="hidden"></canvas>
+  <div id="png-preview-modal" class="hidden fixed inset-0 z-50 png-preview-backdrop p-4 sm:p-8">
+    <div class="mx-auto flex h-full max-w-2xl flex-col items-center justify-center gap-4">
+      <div class="flex w-full items-center justify-between text-white">
+        <span class="text-sm font-medium">Preview kartu PNG</span>
+        <button type="button" onclick="closePngPreview()" class="rounded-full px-3 py-1.5 text-sm hover:bg-white/15 transition-colors cursor-pointer" aria-label="Tutup preview">Tutup</button>
+      </div>
+      <div class="min-h-0 w-full flex-1 rounded-2xl bg-white/10 p-2">
+        <img id="png-preview-image" alt="Preview kartu statistik BoncosKurs" class="h-full w-full object-contain rounded-xl" />
+      </div>
+      <button type="button" onclick="downloadMemeCard()" class="inline-flex items-center gap-2 rounded-full bg-[#CEFF2E] px-5 py-2.5 text-sm font-semibold text-[#141619] hover:bg-[#d8ff57] transition-colors cursor-pointer">
+        <i class="ph-duotone ph-download-simple text-base" aria-hidden="true"></i>
+        Download PNG
+      </button>
+    </div>
+  </div>
+
+  <!-- Offscreen Canvas for 1080x1350 Shareable Card -->
+  <canvas id="meme-canvas" width="1080" height="1350" class="hidden"></canvas>
 
   <!-- =========================================
        APPLICATION LOGIC
@@ -1619,7 +1641,7 @@
       document.body.removeChild(textarea);
     }
 
-    // 9. DOWNLOAD 1080x1080 MINIMALIST SAAS PNG CARD
+    // 9. RENDER / PREVIEW / DOWNLOAD STATISTICS PNG CARD
     function drawRoundedRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -1630,132 +1652,223 @@
       ctx.closePath();
     }
 
-    function downloadMemeCard() {
+    function fillGlassCard(ctx, x, y, w, h, r, fill = 'rgba(255,255,255,0.16)') {
+      drawRoundedRect(ctx, x, y, w, h, r);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.34)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    function drawStatIcon(ctx, type, x, y) {
+      ctx.save();
+      ctx.strokeStyle = '#141619';
+      ctx.fillStyle = '#141619';
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (type === 'coffee') {
+        ctx.beginPath();
+        ctx.moveTo(x - 10, y - 3);
+        ctx.lineTo(x + 8, y - 3);
+        ctx.lineTo(x + 5, y + 8);
+        ctx.quadraticCurveTo(x, y + 12, x - 5, y + 8);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x + 9, y + 2, 4, -Math.PI / 2, Math.PI / 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x - 5, y - 9);
+        ctx.lineTo(x - 5, y - 13);
+        ctx.moveTo(x + 2, y - 9);
+        ctx.lineTo(x + 2, y - 13);
+        ctx.stroke();
+      } else if (type === 'bowl') {
+        ctx.beginPath();
+        ctx.moveTo(x - 12, y - 2);
+        ctx.quadraticCurveTo(x, y + 10, x + 12, y - 2);
+        ctx.moveTo(x - 9, y - 2);
+        ctx.lineTo(x + 9, y - 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x - 4, y - 6, 1.5, 0, Math.PI * 2);
+        ctx.arc(x + 3, y - 7, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (type === 'pump') {
+        ctx.strokeRect(x - 9, y - 11, 13, 21);
+        ctx.beginPath();
+        ctx.moveTo(x - 5, y - 6);
+        ctx.lineTo(x, y - 6);
+        ctx.moveTo(x + 4, y - 7);
+        ctx.quadraticCurveTo(x + 13, y - 7, x + 13, y + 3);
+        ctx.lineTo(x + 9, y + 3);
+        ctx.moveTo(x - 12, y + 10);
+        ctx.lineTo(x + 8, y + 10);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function renderMemeCard() {
       const canvas = document.getElementById('meme-canvas');
       const ctx = canvas.getContext('2d');
       const data = getComputedData();
       const isYearly = state.billingMode === 'yearly';
       const verdict = getVerdict(Math.abs(data.diffIDR), data.pctChange);
 
-      // Pure White Canvas Background
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, 1080, 1080);
-
-      // Top Rounded Sky-Blue Gradient Header
-      const grad = ctx.createLinearGradient(0, 40, 0, 340);
+      // Full-image blue gradient background
+      const grad = ctx.createLinearGradient(0, 0, 0, 1350);
       grad.addColorStop(0, '#0B63CE');
-      grad.addColorStop(0.65, '#2B8AE8');
+      grad.addColorStop(0.52, '#2B8AE8');
       grad.addColorStop(1, '#6BB8F7');
-      drawRoundedRect(ctx, 48, 48, 984, 280, 36);
       ctx.fillStyle = grad;
-      ctx.fill();
+      ctx.fillRect(0, 0, 1080, 1350);
 
-      // Header Brand & Title
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      ctx.font = '600 22px "Geist Mono", monospace';
+      // Primary focus
       ctx.textAlign = 'left';
-      ctx.fillText('BONCOSKURS • USD / IDR REPORT', 92, 114);
-
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '600 50px "Stack Sans Headline", sans-serif';
-      ctx.fillText('Tagihan USD naik terus', 92, 188);
-      ctx.fillText('tanpa tambah fitur.', 92, 248);
+      ctx.fillText('Seberapa banyak', 72, 128);
+      ctx.fillText('keboncosannya?', 72, 188);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.82)';
+      ctx.font = '500 22px "Stack Sans Text", sans-serif';
+      ctx.fillText('Tagihan USD naik terus tanpa tambah fitur.', 72, 228);
 
       // Item Badge in Header
       const itemLabel = state.activeItemName
         ? `${state.activeItemName} • ${formatUSD(data.usdUnit)}${isYearly ? ' × 12' : ''}`
         : `Belanja USD • ${formatUSD(data.totalUsd)}`;
-      drawRoundedRect(ctx, 92, 272, 420, 38, 19);
+      ctx.font = '600 18px "Geist Mono", monospace';
+      const itemBadgeWidth = Math.min(880, Math.max(420, ctx.measureText(itemLabel).width + 40));
+      drawRoundedRect(ctx, 72, 260, itemBadgeWidth, 40, 20);
       ctx.fillStyle = 'rgba(255,255,255,0.22)';
       ctx.fill();
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '600 18px "Geist Mono", monospace';
-      ctx.fillText(itemLabel, 112, 297);
+      ctx.fillText(itemLabel, 92, 286);
 
       // Middle Row: Two Bento Cards (DULU vs SEKARANG)
-      // Left Card: Soft Gray
-      drawRoundedRect(ctx, 48, 360, 476, 220, 28);
-      ctx.fillStyle = '#F5F7FA';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(15, 23, 42, 0.08)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      // Frosted glass comparison cards
+      fillGlassCard(ctx, 48, 400, 476, 220, 28);
 
-      ctx.fillStyle = '#64748B';
+      ctx.fillStyle = 'rgba(255,255,255,0.72)';
       ctx.font = '600 20px "Geist Mono", monospace';
-      ctx.fillText(`DULU (DES ${state.baselineYear})`, 84, 414);
-      ctx.fillStyle = '#141619';
-      ctx.font = '600 44px "Geist Mono", monospace';
-      ctx.fillText(formatIDR(data.pastIDR), 84, 486);
-      ctx.fillStyle = '#64748B';
-      ctx.font = '500 20px "Geist Mono", monospace';
-      ctx.fillText(`Kurs: ${formatIDR(data.effectiveBaseRate)}`, 84, 540);
-
-      // Right Card: White with Hairline Border
-      drawRoundedRect(ctx, 556, 360, 476, 220, 28);
+      ctx.fillText(`DULU (DES ${state.baselineYear})`, 84, 454);
       ctx.fillStyle = '#FFFFFF';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(15, 23, 42, 0.1)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      ctx.fillStyle = '#0B63CE';
-      ctx.font = '600 20px "Geist Mono", monospace';
-      ctx.fillText('SEKARANG (DES 2026)', 592, 414);
-      ctx.fillStyle = '#141619';
       ctx.font = '600 44px "Geist Mono", monospace';
-      ctx.fillText(formatIDR(data.nowIDR), 592, 486);
-      ctx.fillStyle = '#64748B';
+      ctx.fillText(formatIDR(data.pastIDR), 84, 526);
+      ctx.fillStyle = 'rgba(255,255,255,0.68)';
       ctx.font = '500 20px "Geist Mono", monospace';
-      ctx.fillText(`Kurs: ${formatIDR(data.effectiveNowRate)}`, 592, 540);
+      ctx.fillText(`Kurs: ${formatIDR(data.effectiveBaseRate)}`, 84, 580);
 
-      // Acid Lime Highlight Block (SELISIH BONCOS)
-      drawRoundedRect(ctx, 48, 612, 984, 240, 32);
-      ctx.fillStyle = '#CEFF2E';
-      ctx.fill();
+      fillGlassCard(ctx, 556, 400, 476, 220, 28, 'rgba(255,255,255,0.22)');
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '600 20px "Geist Mono", monospace';
+      ctx.fillText('SEKARANG (DES 2026)', 592, 454);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '600 44px "Geist Mono", monospace';
+      ctx.fillText(formatIDR(data.nowIDR), 592, 526);
+      ctx.fillStyle = 'rgba(255,255,255,0.72)';
+      ctx.font = '500 20px "Geist Mono", monospace';
+      ctx.fillText(`Kurs: ${formatIDR(data.effectiveNowRate)}`, 592, 580);
+
+      // Acid lime highlight block
+      fillGlassCard(ctx, 48, 652, 984, 240, 28, '#CEFF2E');
 
       ctx.fillStyle = '#141619';
       ctx.font = '600 22px "Geist Mono", monospace';
-      ctx.fillText(isYearly ? 'TOTAL SELISIH BONCOS (1 TAHUN)' : 'SELISIH BONCOS', 92, 668);
+      ctx.fillText(isYearly ? 'TOTAL SELISIH BONCOS (1 TAHUN)' : 'SELISIH BONCOS', 92, 708);
 
       const sign = data.diffIDR >= 0 ? '+' : '-';
       ctx.font = '700 68px "Geist Mono", monospace';
-      ctx.fillText(`${sign}${formatIDR(Math.abs(data.diffIDR))}`, 92, 756);
+      ctx.fillText(`${sign}${formatIDR(Math.abs(data.diffIDR))}`, 92, 796);
 
       ctx.font = '500 24px "Stack Sans Text", sans-serif';
-      ctx.fillText(verdict.stamp, 92, 812);
+      ctx.fillText(verdict.stamp, 92, 852);
 
       // Charcoal Pill Badge inside Lime Block
-      drawRoundedRect(ctx, 810, 636, 180, 52, 26);
-      ctx.fillStyle = '#141619';
+      drawRoundedRect(ctx, 810, 676, 180, 52, 26);
+      ctx.fillStyle = 'rgba(20,22,25,0.72)';
       ctx.fill();
       ctx.fillStyle = '#CEFF2E';
       ctx.font = '700 26px "Geist Mono", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(`${data.pctChange >= 0 ? '+' : ''}${data.pctChange.toFixed(1)}%`, 900, 671);
+      ctx.fillText(`${data.pctChange >= 0 ? '+' : ''}${data.pctChange.toFixed(1)}%`, 900, 711);
 
       // Bottom Charcoal Summary Bar
-      drawRoundedRect(ctx, 48, 884, 984, 148, 28);
-      ctx.fillStyle = '#141619';
-      ctx.fill();
+      fillGlassCard(ctx, 48, 924, 984, 148, 28, '#FFFFFF');
 
       const kopi = Math.floor(Math.abs(data.diffIDR) / STAPLES.kopi);
       const indomie = Math.floor(Math.abs(data.diffIDR) / STAPLES.indomie);
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = '#141619';
       ctx.font = '600 26px "Stack Sans Text", sans-serif';
-      ctx.fillText(`Setara ${kopi} gelas Es Kopi Susu atau ${indomie} bungkus Indomie`, 92, 948);
+      ctx.fillText(`Setara ${kopi} gelas Es Kopi Susu atau ${indomie} bungkus Indomie`, 92, 988);
 
-      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.fillStyle = '#94A3B8';
       ctx.font = '500 20px "Geist Mono", monospace';
-      ctx.fillText(`1 USD = ${formatIDR(state.rates.now)} (${state.liveUpdated}) ${state.useSpread ? '• Termasuk +2% spread' : ''}`, 92, 994);
+      ctx.fillText(`1 USD = ${formatIDR(state.rates.now)} (${state.liveUpdated}) ${state.useSpread ? '• Termasuk +2% spread' : ''}`, 92, 1034);
 
+      // Daily impact stat cards
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(255,255,255,0.76)';
+      ctx.font = '600 18px "Geist Mono", monospace';
+      ctx.fillText('• DAMPAK HARIAN', 48, 1110);
+
+      const statCards = [
+        { value: kopi, name: 'Es Kopi Susu', price: 'Rp 25.000 / gelas', icon: 'coffee' },
+        { value: indomie, name: 'Indomie Goreng', price: 'Rp 3.500 / bungkus', icon: 'bowl' },
+        { value: Math.floor(Math.abs(data.diffIDR) / STAPLES.padang), name: 'Nasi Padang Komplit', price: 'Rp 30.000 / porsi', icon: 'bowl' },
+        { value: Math.floor(Math.abs(data.diffIDR) / STAPLES.pertamax), name: 'Pertamax', price: 'Rp 13.500 / liter', icon: 'pump' }
+      ];
+
+      statCards.forEach((stat, index) => {
+        const x = index % 2 === 0 ? 48 : 556;
+        const y = index < 2 ? 1130 : 1235;
+        fillGlassCard(ctx, x, y, 476, 86, 28, '#FFFFFF');
+        drawRoundedRect(ctx, x + 22, y + 22, 42, 42, 12);
+        ctx.fillStyle = '#CEFF2E';
+        ctx.fill();
+        drawStatIcon(ctx, stat.icon, x + 43, y + 43);
+        ctx.fillStyle = '#141619';
+        ctx.font = '700 25px "Geist Mono", monospace';
+        ctx.fillText(String(stat.value), x + 84, y + 43);
+        ctx.font = '600 17px "Stack Sans Text", sans-serif';
+        ctx.fillText(stat.name, x + 84, y + 67);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '500 14px "Geist Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(stat.price, x + 452, y + 47);
+        ctx.textAlign = 'left';
+      });
+
+      return canvas;
+    }
+
+    function previewMemeCard() {
+      const canvas = renderMemeCard();
+      document.getElementById('png-preview-image').src = canvas.toDataURL('image/png');
+      document.getElementById('png-preview-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closePngPreview() {
+      document.getElementById('png-preview-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function downloadMemeCard() {
+      const canvas = renderMemeCard();
       canvas.toBlob((blob) => {
         if (!blob) {
           showToast('Gagal membuat kartu PNG.');
           return;
         }
-
         const link = document.createElement('a');
         const objectUrl = URL.createObjectURL(blob);
         link.download = `boncoskurs-${Date.now()}.png`;
@@ -1763,13 +1876,11 @@
         link.style.display = 'none';
         document.body.appendChild(link);
         link.click();
-
         window.setTimeout(() => {
           link.remove();
           URL.revokeObjectURL(objectUrl);
         }, 1500);
-
-        showToast('Kartu PNG 1080×1080 berhasil diunduh!');
+        showToast('Kartu PNG berhasil diunduh!');
       }, 'image/png');
     }
 
