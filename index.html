@@ -1847,12 +1847,13 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '600 50px "Stack Sans Headline", sans-serif';
-      ctx.fillText('Seberapa banyak', 72, 128);
-      ctx.fillText('keboncosannya?', 72, 188);
+      ctx.fillText('Seberapa boncos', 72, 128);
+      ctx.fillText('kamu', 72, 188);
 
       ctx.fillStyle = 'rgba(255,255,255,0.82)';
       ctx.font = '500 22px "Stack Sans Text", sans-serif';
-      ctx.fillText('Tagihan USD naik terus tanpa tambah fitur.', 72, 228);
+      ctx.fillText('Harga dalam dolar belum tentu naik,', 72, 228);
+      ctx.fillText('tapi pengeluaranmu bisa ikut naik.', 72, 258);
 
       // Item Badge in Header
       const itemLabel = state.activeItemName
@@ -1860,12 +1861,12 @@
         : `Belanja USD • ${formatUSD(data.totalUsd)}`;
       ctx.font = '600 18px "Geist Mono", monospace';
       const itemBadgeWidth = Math.min(880, Math.max(420, ctx.measureText(itemLabel).width + 40));
-      drawRoundedRect(ctx, 72, 260, itemBadgeWidth, 40, 20);
+      drawRoundedRect(ctx, 72, 290, itemBadgeWidth, 40, 20);
       ctx.fillStyle = 'rgba(255,255,255,0.22)';
       ctx.fill();
       ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'center';
-      ctx.fillText(itemLabel, 72 + itemBadgeWidth / 2, 286);
+      ctx.fillText(itemLabel, 72 + itemBadgeWidth / 2, 316);
       ctx.textAlign = 'left';
 
       // Middle Row: Two Bento Cards (DULU vs SEKARANG)
